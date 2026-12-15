@@ -68,7 +68,17 @@ button{cursor:pointer;border:0;background:none}
 .m.e{align-self:flex-start;background:#FFF4E5;color:#8A4B00;white-space:pre-wrap}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .tag{font-size:11.5px;color:var(--sec);background:var(--panel);border-radius:8px;padding:2px 8px}
-.mact{display:flex;gap:2px;margin-top:6px}
+.mact{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}
+.m.a.dmsg{width:88%}
+.dcard{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px;margin:2px 0 4px}
+.dcard.dwait{display:flex;align-items:center;gap:10px;color:var(--sec);font-size:13px;padding:14px}
+.dhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dhead b{flex:1 1 180px;font-size:14.5px}
+.dhead label{font-size:12px;color:var(--sec);display:flex;align-items:center;gap:6px}
+.dhead select{font-size:12.5px;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:440px;overflow:auto;padding:2px}
+.dgrid .s{box-shadow:0 1px 5px rgba(0,0,0,.1);cursor:zoom-in}
+.dbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .mact button{font-size:12px;color:var(--sec);padding:3px 8px;border-radius:8px}.mact button:hover{background:var(--panel);color:var(--ink)}
 .empty{margin:auto;max-width:600px;text-align:center;padding:20px}
 .empty h1{font-size:30px;line-height:1.1;margin:0 0 8px}
@@ -145,6 +155,7 @@ button{cursor:pointer;border:0;background:none}
 .s ul{margin:0;padding-left:2.4cqw}.s li{font-size:1.8cqw;color:var(--tb);margin-bottom:.9cqw}
 .s table{width:100%;border-collapse:collapse;font-size:1.4cqw}.s th{background:var(--ta);color:#fff;text-align:left;padding:.7cqw}.s td{padding:.7cqw;color:var(--tb);border-bottom:1px solid rgba(128,128,128,.2)}
 .s .big{position:absolute;left:6cqw;width:52%;font-weight:700;color:var(--tk)}
+.s .t,.s .big{font-family:var(--th,var(--tf))}
 .s .orb{position:absolute;border-radius:50%}
 .s .img{border-radius:1.2cqw;overflow:hidden;background:var(--tc);display:grid;place-items:center}
 .s .img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -448,7 +459,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           </div>
           <form class="box" id="cForm">
             <button type="button" class="ib" id="cAttBtn" title="Lampirkan file atau gambar" aria-label="Lampirkan"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg></button>
-            <textarea id="cInp" rows="1" placeholder="Tanya apa saja… rumus, hitungan, SQL, Excel. Tempel gambar dengan Ctrl+V. Ketik /gambar … untuk membuat gambar."></textarea>
+            <textarea id="cInp" rows="1" placeholder="Tanya apa saja… atau minta &quot;buatkan PPT tentang …&quot;. Ketik /ppt … untuk PowerPoint, /gambar … untuk gambar."></textarea>
             <button class="ib send" id="cSend" aria-label="Kirim"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></button>
           </form>
           <div class="hint">Enter kirim · Shift+Enter baris baru · klik rumus untuk salin LaTeX · pemakaian dipotong dari saldo token platform AI</div>
@@ -4116,11 +4127,15 @@ const Calc = (() => {
 /* UR AI BOX — tampilan Slide: brief → deck → gambar → .pptx, plus impor/ekspor Markdown. */
 {
 const THEMES = {
-  bright:{name:'Bright',bg:'F5F5F7',card:'FFFFFF',ink:'1D1D1F',body:'3A3A3C',sec:'6E6E73',accent:'4F46E5',tint:'EEF0FF',font:'Poppins',pal:['4F46E5','0A84FF','28A745','F08A00','5E5CE6','1BA3BD']},
-  navy:{name:'Navy Klasik',bg:'FFFFFF',card:'F3F5F9',ink:'0B1F3A',body:'374151',sec:'6B7280',accent:'B91C1C',tint:'FDECEE',font:'Arial',pal:['0B1F3A','B91C1C','2E9E5B','F2A33A','4F46E5','0E7490']},
+  ivory:{name:'Ivory Hangat',bg:'FAF9F5',card:'F0EEE6',ink:'141413',body:'3D3D3A',sec:'6B6A64',accent:'D97757',tint:'F6E3D9',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','788C5D','C2A15A','9B7BB8','8F8D86']},
+  modern:{name:'Modern Indigo',bg:'FFFFFF',card:'F5F6FA',ink:'111827',body:'374151',sec:'6B7280',accent:'4F46E5',tint:'EEF0FF',font:'Arial',pal:['4F46E5','0EA5E9','10B981','F59E0B','EC4899','8B5CF6']},
   minimal:{name:'Minimal Biru',bg:'FFFFFF',card:'F4F4F5',ink:'18181B',body:'3F3F46',sec:'71717A',accent:'2563EB',tint:'E0EAFF',font:'Arial',pal:['2563EB','0891B2','16A34A','EA580C','7C3AED','DB2777']},
+  teal:{name:'Teal Profesional',bg:'FFFFFF',card:'F1F7F6',ink:'0F2A2A',body:'334155',sec:'64748B',accent:'0F766E',tint:'D5EFEC',font:'Arial',pal:['0F766E','2563EB','D97706','7C3AED','DB2777','65A30D']},
+  editorial:{name:'Editorial Mono',bg:'FFFFFF',card:'F4F4F2',ink:'111111',body:'333333',sec:'6B6B6B',accent:'111111',tint:'EAEAE6',font:'Arial',head:'Georgia',pal:['111111','D9480F','3B7EA1','8C8C8C','E0A526','5B5F97']},
+  arang:{name:'Arang Hangat',bg:'1F1E1C',card:'2B2A27',ink:'FAF9F5',body:'E8E6DC',sec:'B0AEA5',accent:'D97757',tint:'3A2B24',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','8FA672','D4B26A','B59AD0','B0AEA5']},
   gelap:{name:'Gelap Elegan',bg:'111827',card:'1F2937',ink:'F9FAFB',body:'D1D5DB',sec:'9CA3AF',accent:'F43F5E',tint:'3B1D27',font:'Arial',pal:['F43F5E','38BDF8','34D399','FBBF24','A78BFA','22D3EE']},
 };
+const DEF_THEME = 'ivory', themeOf = k => THEMES[k] || THEMES[DEF_THEME];
 const SUGS = [
   ['Pengenalan produk','Deck 8 slide memperkenalkan produk baru ke calon pelanggan: apa itu, cara pakai, paket, contoh use case.'],
   ['Laporan bulanan','Laporan performa bulanan tim: ringkasan, KPI utama, pencapaian, kendala, rencana bulan depan.'],
@@ -4321,7 +4336,7 @@ function save(){
   }
 }
 function note(t, bad){ cur.msgs.push({role:bad?'error':'assistant', content:t}); save(); render(); }
-function newSession(){ cur = {id:Date.now().toString(36), title:'Deck baru', msgs:[], versions:[], v:-1, theme:'bright'}; sessions.unshift(cur); save(); render(); }
+function newSession(){ cur = {id:Date.now().toString(36), title:'Deck baru', msgs:[], versions:[], v:-1, theme:DEF_THEME}; sessions.unshift(cur); save(); render(); }
 function deck(){ return cur && cur.v >= 0 ? cur.versions[cur.v] : null; }
 function render(){
   const m = $('sMsgs');
@@ -4373,7 +4388,7 @@ function chartSVG(ch, T){
 }
 function slideHTML(sl, d, i, T){
   const c = h => '#' + h, pal = k => c(T.pal[k % T.pal.length]);
-  const st = `--tk:${c(T.ink)};--tb:${c(T.body)};--ts:${c(T.sec)};--ta:${c(T.accent)};--tc:${c(T.card)};--tf:${T.font},Arial,sans-serif;background:${c(T.bg)}`;
+  const st = `--tk:${c(T.ink)};--tb:${c(T.body)};--ts:${c(T.sec)};--ta:${c(T.accent)};--tc:${c(T.card)};--tf:${T.font},Arial,sans-serif;--th:${T.head||T.font},${T.head?'Georgia,serif':'Arial,sans-serif'};background:${c(T.bg)}`;
   const hd = `<div class="t">${esc(sl.title)}</div>${sl.subtitle?`<div class="st">${esc(sl.subtitle)}</div>`:''}`;
   const ft = `<div class="ft">${i+1}</div>`;
   const img = (pos) => `<div class="img ${sl.image?'':'ph'}" style="${pos}">${sl.image?`<img src="${esc(sl.image)}" alt="">`:(sl.image_prompt?'🖼 '+esc(sl.image_prompt.slice(0,90))+'…':'')}</div>`;
@@ -4398,7 +4413,7 @@ function slideHTML(sl, d, i, T){
   return `<div class="s" style="${st}">${hd}<div class="body" style="${sl.subtitle?'':'top:10.5cqw'}">${b}</div>${ft}</div>`;
 }
 function renderPreview(){
-  const d = deck(), T = THEMES[cur.theme] || THEMES.bright;
+  const d = deck(), T = themeOf(cur.theme);
   $('themeSel').innerHTML = Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===cur.theme?'selected':''}>${esc(v.name)}</option>`).join('');
   $('verSel').innerHTML = cur.versions.map((_,i)=>`<option value="${i}" ${i===cur.v?'selected':''}>v${i+1}</option>`).join('') || '<option>–</option>';
   $('dlBtn').disabled = !d; $('xlsOut').disabled = !d; $('imgAllBtn').disabled = !imgBusy && (!d || !d.slides.some(s=>s.image_prompt));
@@ -4413,15 +4428,16 @@ const W = 13.333, H = 7.5, M = 0.6;
 function mix(a,b,k){ const pa=[0,2,4].map(i=>parseInt(a.slice(i,i+2),16)), pb=[0,2,4].map(i=>parseInt(b.slice(i,i+2),16)); return pa.map((x,i)=>Math.round(x+(pb[i]-x)*k).toString(16).padStart(2,'0')).join('').toUpperCase(); }
 function aspect(url){ return new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth/im.naturalHeight || 1); im.onerror = () => res(1); im.src = url; }); }
 async function buildPptx(d, themeKey){
-  const T = THEMES[themeKey] || THEMES.bright, pres = new PptxGenJS();
+  const T = themeOf(themeKey), pres = new PptxGenJS();
   pres.layout = 'LAYOUT_WIDE'; pres.title = d.title;
   let n = 0;
   const pal = i => T.pal[i % T.pal.length];
   const slide = bg => { const s = pres.addSlide(); s.background = {color: bg || T.bg}; n++; return s; };
   const box = (s,x,y,w,h,fill,shape='roundRect',r=0.12) => s.addShape(shape==='ellipse'?pres.ShapeType.ellipse:shape==='chevron'?pres.ShapeType.chevron:pres.ShapeType.roundRect, {x,y,w,h,fill:{color:fill},line:{type:'none'},...(shape==='roundRect'?{rectRadius:Math.min(r,Math.min(w,h)/2)}:{})});
-  const text = (s,t,x,y,w,h,o={}) => s.addText(t, {x,y,w,h,margin:0,isTextBox:true,fontFace:T.font,fontSize:o.size||14,color:o.color||T.body,bold:!!o.bold,italic:!!o.italic,align:o.align||'left',valign:o.anchor||'top',paraSpaceAfter:o.spacing||0,fit:o.fit||'shrink'});
+  const text = (s,t,x,y,w,h,o={}) => s.addText(t, {x,y,w,h,margin:0,isTextBox:true,fontFace:o.face||T.font,fontSize:o.size||14,color:o.color||T.body,bold:!!o.bold,italic:!!o.italic,align:o.align||'left',valign:o.anchor||'top',paraSpaceAfter:o.spacing||0,fit:o.fit||'shrink'});
   const circle = (s,x,y,dd,fill,label,size=12) => { box(s,x,y,dd,dd,fill,'ellipse'); if(label!=null) text(s,String(label),x,y,dd,dd,{size,color:'FFFFFF',bold:true,align:'center',anchor:'middle',fit:'none'}); };
-  const header = (s,sl) => { text(s,sl.title||'',M,0.5,W-2*M,0.7,{size:28,color:T.ink,bold:true,anchor:'middle'}); if(sl.subtitle) text(s,sl.subtitle,M,1.22,W-2*M,0.45,{size:15,color:T.sec}); return sl.subtitle?1.95:1.6; };
+  const HF = T.head || T.font;
+  const header = (s,sl) => { text(s,sl.title||'',M,0.5,W-2*M,0.7,{size:28,color:T.ink,bold:true,anchor:'middle',face:HF}); if(sl.subtitle) text(s,sl.subtitle,M,1.22,W-2*M,0.45,{size:15,color:T.sec}); return sl.subtitle?1.95:1.6; };
   const footer = s => { text(s,d.title,M,H-0.45,8,0.3,{size:10,color:T.sec,fit:'none'}); text(s,String(n),W-M-1,H-0.45,1,0.3,{size:10,color:T.sec,align:'right',fit:'none'}); };
   const notes = (s,sl) => { if(sl.notes) s.addNotes(sl.notes); };
   let links = 0;
@@ -4441,14 +4457,14 @@ async function buildPptx(d, themeKey){
       else { box(s,W-5.2,-1.2,6.6,6.6,T.tint,'ellipse'); box(s,W-3.0,4.3,4.2,4.2,mix(T.tint,T.accent,0.15),'ellipse'); circle(s,W-4.1,2.6,1.3,T.accent); }
       const tw = sl.image ? 6.6 : 7.6;
       text(s,(d.title||'').toUpperCase(),M+0.2,1.4,tw,0.4,{size:12,color:T.accent,bold:true});
-      text(s,sl.title||d.title,M+0.2,1.9,tw,2.6,{size:40,color:T.ink,bold:true,anchor:'middle'});
+      text(s,sl.title||d.title,M+0.2,1.9,tw,2.6,{size:40,color:T.ink,bold:true,anchor:'middle',face:HF});
       text(s,sl.subtitle||d.subtitle||'',M+0.2,4.7,tw,1.4,{size:18,color:T.sec});
       notes(s,sl); continue;
     }
     if(L==='closing'||L==='section'){
       const s = slide(T.accent);
       if(L==='closing'){ box(s,W-4.6,-1.6,6.2,6.2,mix(T.accent,'FFFFFF',0.18),'ellipse'); box(s,W-2.6,4.6,4.0,4.0,mix(T.accent,'000000',0.12),'ellipse'); }
-      text(s,sl.title||'Terima kasih',M+0.2,2.2,L==='closing'?8.6:W-2*M-0.4,1.6,{size:42,color:'FFFFFF',bold:true,anchor:'bottom'});
+      text(s,sl.title||'Terima kasih',M+0.2,2.2,L==='closing'?8.6:W-2*M-0.4,1.6,{size:42,color:'FFFFFF',bold:true,anchor:'bottom',face:HF});
       text(s,sl.subtitle||'',M+0.2,3.95,L==='closing'?8.6:W-2*M-0.4,1.0,{size:18,color:mix('FFFFFF',T.accent,0.15)});
       if(L==='section') text(s,String(n),W-M-1,H-0.45,1,0.3,{size:10,color:'FFFFFF',align:'right',fit:'none'});
       notes(s,sl); continue;
@@ -4457,7 +4473,7 @@ async function buildPptx(d, themeKey){
     if(L==='quote'){
       box(s,M,1.0,W-2*M,H-2.0,T.card);
       text(s,'“',M+0.6,1.2,1.5,1.5,{size:110,color:T.accent,bold:true,fit:'none'});
-      text(s,sl.quote||'',M+1.0,2.4,W-2*M-2.0,2.6,{size:28,color:T.ink,italic:true,anchor:'middle'});
+      text(s,sl.quote||'',M+1.0,2.4,W-2*M-2.0,2.6,{size:28,color:T.ink,italic:true,anchor:'middle',face:HF});
       text(s,sl.author?'— '+sl.author:'',M+1.0,5.2,W-2*M-2.0,0.5,{size:16,color:T.sec});
       footer(s); notes(s,sl); continue;
     }
@@ -4621,7 +4637,7 @@ let zi = -1;
 function openZoom(i){
   zi = i; const d = deck(), sl = d.slides[i];
   $('zt').textContent = `Slide ${i+1} · ${sl.title || sl.layout}`;
-  $('zs').innerHTML = slideHTML(sl, d, i, THEMES[cur.theme] || THEMES.bright);
+  $('zs').innerHTML = slideHTML(sl, d, i, themeOf(cur.theme));
   $('zImg').hidden = !(sl.layout==='title' || sl.layout==='image_text');
   $('zPrompt').value = sl.image_prompt || ''; $('zDel').hidden = !sl.image; $('zMsg').textContent = '';
   $('zDl').hidden = !sl.image; if(sl.image) $('zDl').href = sl.image;
@@ -4689,7 +4705,7 @@ async function exportXlsx(){
 /* ================= Markdown: deck <-> .md (tanpa AI) ================= */
 const oneLine = t => String(t||'').replace(/\s*\n\s*/g,' ').trim();
 function deckToMd(d, theme){
-  const out = ['---', `title: ${oneLine(d.title)}`, `subtitle: ${oneLine(d.subtitle)}`, `theme: ${theme||'bright'}`, '---', ''];
+  const out = ['---', `title: ${oneLine(d.title)}`, `subtitle: ${oneLine(d.subtitle)}`, `theme: ${theme||DEF_THEME}`, '---', ''];
   d.slides.forEach((sl, i) => {
     if(i) out.push('', '---', '');
     out.push(`<!-- layout: ${sl.layout} -->`);
@@ -4799,7 +4815,7 @@ async function importMd(){
   const f = await pickFile('.md,.markdown,.txt,text/markdown'); if(!f) return;
   try{
     const {deck:d, theme} = mdToDeck(await f.text());
-    cur = {id:Date.now().toString(36), title:d.title.slice(0,48), msgs:[], versions:[d], v:0, theme: theme || 'bright'};
+    cur = {id:Date.now().toString(36), title:d.title.slice(0,48), msgs:[], versions:[d], v:0, theme: theme || DEF_THEME};
     sessions.unshift(cur);
     cur.msgs.push({role:'assistant', v:0, content:`Deck diimpor dari ${f.name}: ${d.slides.length} slide, tanpa memakai AI.\nKamu bisa langsung unduh .pptx, atau minta AI merapikan (mis. "rapikan judul dan variasikan layout").`, meta:['impor Markdown']});
     save(); render(); toast('Markdown diimpor ✓');
@@ -4814,16 +4830,24 @@ $('mdOut').addEventListener('click', exportMd);
 $('xlsOut').addEventListener('click', exportXlsx);
 
 /* ================= daftar ke router ================= */
-window.Slides = {THEMES, normalize, dataProfile, chartSVG, deckToSheets, buildPptx, deckToMd, mdToDeck,
-  addDeck(d, theme, why){ const c = {id:Date.now().toString(36) + Math.random().toString(36).slice(2,5), title:d.title.slice(0,48), msgs:[{role:'assistant', v:0, content:(why || 'Deck ditambahkan') + `: ${d.slides.length} slide.`}], versions:[d], v:0, theme:theme || 'bright'}; sessions.unshift(c); save(); },
+window.Slides = {THEMES, DEF_THEME, themeOf, slideHTML, normalize, dataProfile, chartSVG, deckToSheets, buildPptx, deckToMd, mdToDeck,
+  addDeck(d, theme, why, open){ const c = {id:Date.now().toString(36) + Math.random().toString(36).slice(2,5), title:d.title.slice(0,48), msgs:[{role:'assistant', v:0, content:(why || 'Deck ditambahkan') + `: ${d.slides.length} slide.`}], versions:[d], v:0, theme:theme || DEF_THEME}; sessions.unshift(c); if(open) cur = c; save(); if(open) render(); },
+  /* opt: count, lang, source, signal, model, deck (revisi), history [{role,content}], onDelta, full (kembalikan {deck, reply, usage}) */
   genDeck: async (brief, opt={}) => {
-  const msgs = buildMessages([], brief, null, opt.count || 8, opt.lang || S.lang || 'Bahasa Indonesia', opt.source || null);
-  const r = await aiChat({messages:msgs, temperature:0.5, signal:opt.signal, model:opt.model});
-  const obj = parseJSON(r.content); return normalize(obj.deck || obj);
-}};
+    const base = opt.deck ? stripImages(opt.deck) : null;
+    const msgs0 = buildMessages(opt.history || [], brief, base, opt.count ?? 8, opt.lang || S.lang || 'Bahasa Indonesia', opt.source || null);
+    let msgs = msgs0, err, usage = {p:0, c:0};
+    for(let a=0; a<2; a++){
+      const r = await aiChat({messages:msgs, temperature:0.5, signal:opt.signal, model:opt.model, onDelta:opt.onDelta});
+      usage.p += r.usage.prompt_tokens || 0; usage.c += r.usage.completion_tokens || 0;
+      try{ const obj = parseJSON(r.content), d = normalize(obj.deck || obj, opt.deck || null); return opt.full ? {deck:d, reply:String(obj.reply || ''), usage} : d; }
+      catch(e){ err = e; msgs = msgs0.concat([{role:'assistant', content:String(r.content).slice(0,4000)}, {role:'user', content:'Jawabanmu bukan JSON valid sesuai format. Kirim ulang HANYA objek JSON lengkap.'}]); }
+    }
+    throw new Error('Model tidak mengembalikan JSON yang valid (' + err.message + '). Coba model lain atau ulangi.');
+  }};
 registerView('slides', {
   newLabel:'Deck baru',
-  init(){ if(sessions.length) cur = sessions[0]; else { cur = {id:Date.now().toString(36), title:'Deck baru', msgs:[], versions:[], v:-1, theme:'bright'}; sessions.unshift(cur); } render(); },
+  init(){ sessions.forEach(x => { if(!THEMES[x.theme]) x.theme = DEF_THEME; }); if(sessions.length) cur = sessions[0]; else { cur = {id:Date.now().toString(36), title:'Deck baru', msgs:[], versions:[], v:-1, theme:DEF_THEME}; sessions.unshift(cur); } render(); },
   show(){ render(); },
   onSettings(){ renderPreview(); },
   newItem(){ newSession(); },
@@ -4863,6 +4887,7 @@ Sajikan hasil dalam tabel Markdown dan akhiri dengan ringkasan 1-2 kalimat. Form
   custom:{name:'Instruksi sendiri…', tools:false, sys:''},
 };
 const SUGC = [
+  ['Presentasi (PPT)','Buatkan PPT 8 slide tentang strategi pemasaran digital untuk usaha kecil: masalah, peluang, langkah kerja, contoh, dan rencana 90 hari.','umum'],
   ['Rumus Excel','Buat rumus Excel untuk menghitung growth MoM kolom B (revenue per bulan) dan tandai merah bila turun lebih dari 5%.','excel'],
   ['Statistik','Jelaskan rumus standar deviasi sampel dan hitung untuk data: 12, 15, 9, 20, 14.','matematika'],
   ['Hitung bisnis','Revenue bulan lalu Rp1,25 miliar, bulan ini Rp1,41 miliar. Hitung growth, dan proyeksi 6 bulan bila tumbuh dengan CAGR yang sama.','bisnis'],
@@ -4968,13 +4993,107 @@ function gridHTML(m){
   return figs ? `<div class="gimgs">${figs}</div>` : '';
 }
 
+/* ---------- PPT langsung dari Chat (tanpa pindah ke tab Slide) ---------- */
+const PPT_CMD = /^\/(ppt|pptx|slide|slides|deck|presentasi)\b\s*([\s\S]*)$/i;
+const PPT_W = '(?:ppt|pptx|power\\s?point|presentasi|presentation|slide|slides|deck)';
+const PPT_NEW = new RegExp(`\\b(?:buat|bikin|susun|siapkan|generate|create|make)(?:kan|in)?\\s+(?:(?:aku|saya|sebuah|satu|a|an|file|materi|the)\\s+){0,2}${PPT_W}\\b|\\b(?:jadikan|convert|turn)\\s+(?:(?:ini|itu|jawaban|tadi|semua|this|it)\\s+){0,2}(?:(?:ke|jadi|menjadi|to|into)\\s+)?(?:(?:sebuah|a)\\s+)?${PPT_W}\\b`, 'i');
+const PPT_ASK = /^(bagaimana|gimana|gmn|cara|apa|apakah|kenapa|mengapa|how|what|why|can|bisakah)\b/i;
+const PPT_REV = /\bslide\s*(ke-?\s*)?\d+|\b(ubah|ganti|revisi|tambah(kan)?|hapus|perbaiki|ringkas|persingkat|perpendek|perpanjang|pindah(kan)?|tukar|rapikan|terjemahkan|translate|change|add|remove)\b/i;
+let CTHEME = LS.get('uraibox_chat_theme', '');
+const deckTheme = k => window.Slides.THEMES[k] ? k : (window.Slides.THEMES[CTHEME] ? CTHEME : window.Slides.DEF_THEME);
+let djob = '';
+function lastDeck(){ for(let i = cc.msgs.length - 1; i >= 0; i--){ const m = cc.msgs[i]; if(m.role==='user') continue; return m.kind==='deck' && m.deck ? m : null; } return null; }
+const deckSummary = m => m.deck ? `[Presentasi dibuat: "${m.deck.title}", ${m.deck.slides.length} slide: ${m.deck.slides.map(x => x.title).filter(Boolean).join(' · ').slice(0,600)}]` : '';
+function convoHistory(){
+  return cc.msgs.filter(m => (m.role==='user' || m.role==='assistant') && m.kind!=='image').slice(-8)
+    .map(m => ({role:m.role, content: m.kind==='deck' ? deckSummary(m) : (m.content || '')})).filter(m => m.content);
+}
+/* slide tanpa gambar ditampilkan & diunduh sebagai poin biasa, supaya tidak ada kotak kosong */
+function deckOut(d, load){
+  const slides = d.slides.map(({imgId, ...sl}) => {
+    const u = imgId ? (load ? load(imgId) : imgSrc(imgId)) : '';
+    if(u && u !== 'missing') sl.image = u;
+    if(sl.layout==='image_text' && !sl.image) sl.layout = 'bullets';
+    return sl;
+  });
+  return {...d, slides};
+}
+async function deckFull(d){
+  const ids = d.slides.map(x => x.imgId).filter(Boolean);
+  for(const id of ids) if(!IMGC[id]) IMGC[id] = (await idb.get('cimg:' + id)) || 'missing';
+  return deckOut(d, id => IMGC[id]);
+}
+function deckView(m, i){
+  const SL = window.Slides, T = SL.themeOf(m.theme), d = deckOut(m.deck);
+  const opts = Object.entries(SL.THEMES).map(([k,v]) => `<option value="${k}" ${k===m.theme?'selected':''}>${esc(v.name)}</option>`).join('');
+  const nImg = m.deck.slides.filter(x => x.image_prompt && !x.imgId).length;
+  return `<div class="dcard"><div class="dhead"><b>📊 ${esc(d.title)}</b><span class="tag">${d.slides.length} slide</span><label>Tema <select data-dtheme="${i}" aria-label="Tema presentasi">${opts}</select></label></div>`
+    + `<div class="dgrid">${d.slides.map((sl,k) => `<div data-dz="${i}:${k}" title="Slide ${k+1}: klik untuk memperbesar">${SL.slideHTML(sl, d, k, T)}</div>`).join('')}</div>`
+    + `<div class="dbtns"><button class="btn pri sm" data-cact="pptx" data-i="${i}">⬇ Unduh .pptx</button>`
+    + (nImg ? `<button class="btn out sm" data-cact="dimg" data-i="${i}" ${cbusy?'disabled':''} title="Buat gambar untuk slide yang punya ide gambar">🖼 Buat gambar (${nImg})</button>` : '')
+    + `<button class="btn out sm" data-cact="toslide" data-i="${i}" title="Opsional: buka di tab Slide untuk edit per slide">↗ Edit detail di Slide</button></div></div>`;
+}
+async function genChatDeck(text, {base=null, source='', label=''} = {}){
+  if(!needAI('membuat PPT')) return;
+  const history = convoHistory();
+  const files = cpending.filter(f => f.text); cpending = cpending.filter(f => !f.text);
+  cc.msgs.push({role:'user', content: label || text, files: files.length ? files : undefined});
+  if(cc.title==='Chat baru') cc.title = ('📊 ' + (label || text).replace(/^\/\w+\s*/,'')).slice(0,48);
+  cbusy = true; cctrl = new AbortController(); const signal = cctrl.signal, t0 = Date.now();
+  const msg = {role:'assistant', kind:'deck', content:'', theme:deckTheme(base?.theme), status: base ? 'Merevisi slide…' : 'Menyusun slide…', meta:[]};
+  live = msg; cc.msgs.push(msg); crender();
+  let chars = 0;
+  const timer = setInterval(() => { const el = document.querySelector('#cMsgs .m.live .dstat'); if(el) el.textContent = `${msg.status} ${chars ? chars.toLocaleString('id-ID') + ' karakter · ' : ''}${Math.round((Date.now()-t0)/1000)} dtk`; }, 400);
+  try{
+    const src = [source, ...files.map(f => `[Lampiran: ${f.name}]\n${f.text}`)].filter(Boolean).join('\n\n') || null;
+    const r = await window.Slides.genDeck(text, {full:true, deck: base ? base.deck : null, history, source:src, count:0, signal, onDelta: dd => { chars += dd.length; }});
+    if(base) r.deck.slides.forEach(n => { const o = base.deck.slides.find(z => z.imgId && z.title===n.title && z.layout===n.layout); if(o){ n.imgId = o.imgId; n.image_prompt ||= o.image_prompt; } });
+    msg.deck = r.deck;
+    msg.content = r.reply || (base ? 'Presentasi sudah direvisi.' : 'Presentasi siap.');
+    msg.meta = [base ? 'revisi' : null, `${r.deck.slides.length} slide`, refLabel(model()), `${Math.round((Date.now()-t0)/1000)} dtk`,
+      (r.usage.p || r.usage.c) ? `${r.usage.p.toLocaleString('id-ID')} token input · ${r.usage.c.toLocaleString('id-ID')} output` + (hasRate(model()) ? ` · ≈ ${fmtRp(useCost(model(), r.usage.p, r.usage.c))}` : '') : null].filter(Boolean);
+  }catch(e){
+    const k = cc.msgs.indexOf(msg); if(k >= 0) cc.msgs.splice(k, 1);
+    cc.msgs.push(isAbort(e) ? {role:'assistant', content:'_■ Dihentikan._'} : {role:'error', content:'⚠ Gagal membuat PPT: ' + e.message});
+  }finally{ clearInterval(timer); delete msg.status; cbusy = false; cctrl = null; live = null; csave(); crender(); }
+}
+async function deckImages(m){
+  if(cbusy || !imgReady()) return;
+  const todo = m.deck.slides.filter(x => x.image_prompt && !x.imgId); if(!todo.length) return;
+  cbusy = true; cctrl = new AbortController(); const errs = []; let ok = 0;
+  try{
+    for(let k=0; k<todo.length; k++){
+      djob = `Membuat gambar slide ${k+1}/${todo.length}…`; crender();
+      try{ todo[k].imgId = await storeImg(await genImage(todo[k].image_prompt, cctrl.signal)); ok++; csave(); }
+      catch(e){ if(isAbort(e)) break; errs.push(e.message); if(/Model gambar|Failed to fetch|401|403/.test(e.message)) break; }
+    }
+  }finally{ djob = ''; cbusy = false; cctrl = null; csave(); crender(); }
+  toast(errs.length ? `Gambar: ${ok} jadi, ${errs.length} gagal (${errs[0]})` : `Gambar slide selesai: ${ok}`, errs.length ? 4500 : 2500);
+}
+async function deckDownload(m, btn){
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Menyiapkan…';
+  try{
+    await ensurePptx();
+    const links = await window.Slides.buildPptx(await deckFull(m.deck), m.theme);
+    toast(links ? `PPT diunduh, ${links} gambar hanya berupa link` : 'PPT diunduh ✓', 3000);
+  }catch(e){ toast('Gagal membuat PPT: ' + e.message, 4000); }
+  finally{ btn.disabled = false; btn.textContent = old; }
+}
+function deckZoom(m, k){
+  const d = deckOut(m.deck), T = window.Slides.themeOf(m.theme), sl = d.slides[k];
+  let dlg = $('dzDlg');
+  if(!dlg){ dlg = document.createElement('dialog'); dlg.id = 'dzDlg'; dlg.style.cssText = 'width:min(960px,94vw);border:0;border-radius:16px;padding:14px;background:var(--panel);color:var(--ink)'; document.body.appendChild(dlg); dlg.addEventListener('click', e => { if(e.target === dlg || e.target.closest('[data-dzx]')) dlg.close(); }); }
+  dlg.innerHTML = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><b style="flex:1">Slide ${k+1} dari ${d.slides.length}</b><button class="btn out sm" data-dzx="1">Tutup</button></div>${window.Slides.slideHTML(sl, d, k, T)}${sl.notes ? `<p style="color:var(--sec);font-size:13px;margin:10px 2px 0">Catatan pembicara: ${esc(sl.notes)}</p>` : ''}`;
+  dlg.showModal();
+}
+
 /* ---------- kirim ---------- */
 function apiMessages(){
   const out = [{role:'system', content:sysOf(cc) + (cc.mem !== false ? memBlock() : '')}];
   const hist = cc.msgs.filter(m => m.role==='user' || m.role==='assistant').slice(-20);
   const lastImgIdx = hist.map((m,i)=>m.images?.length ? i : -1).filter(i=>i>=0).slice(-2);
   hist.forEach((m,i) => {
-    let text = m.kind==='image' ? `[Gambar dibuat (${(m.ids||[]).length}) dari prompt: ${m.final||m.prompt}]` : (m.content || '');
+    let text = m.kind==='image' ? `[Gambar dibuat (${(m.ids||[]).length}) dari prompt: ${m.final||m.prompt}]` : m.kind==='deck' ? (m.content || '') + '\n' + deckSummary(m) : (m.content || '');
     if(m.kind!=='image' && m.ids?.length) text += `\n[${m.ids.length} gambar dibuat dan ditampilkan ke user]`;
     if(m.files?.length) text += m.files.map(f => `\n\n[Lampiran: ${f.name}]\n${f.text}`).join('');
     if(m.images?.length && lastImgIdx.includes(i)) out.push({role:m.role, content:[{type:'text', text}, ...m.images.map(u => ({type:'image_url', image_url:{url:u}}))]});
@@ -4997,6 +5116,10 @@ async function csend(text){
     if(cpending.length) toast('Lampiran tetap disimpan untuk pesan chat berikutnya (mode gambar membuat dari teks).', 3200);
     return genChatImages(prompt);
   }
+  const pm = PPT_CMD.exec(text), base = lastDeck();
+  if(pm){ const b = pm[2].trim(); return genChatDeck(b || 'Buat presentasi dari percakapan di atas.', {base: base && b && PPT_REV.test(b) && !/\bbaru\b/i.test(b) ? base : null, label:text}); }
+  if(base && PPT_REV.test(text) && !/\b(baru|lain)\b/i.test(text)) return genChatDeck(text, {base});
+  if(PPT_NEW.test(text) && !PPT_ASK.test(text)) return genChatDeck(text);
   if(!needAI('chat')) return;
   const files = cpending.filter(f => f.text), images = cpending.filter(f => f.image).map(f => f.image);
   cpending = [];
@@ -5042,12 +5165,12 @@ function crender(){
   $('cPreset').innerHTML = Object.entries(PRESETS).map(([k,v]) => `<option value="${k}" ${k===cc.preset?'selected':''}>${esc(v.name)}</option>`).join('');
   $('cTools').checked = !!cc.tools;
   $('cImg').checked = !!IMGO.on; $('cImgBar').hidden = !IMGO.on; $('cImgN').value = String(IMGO.n||1); $('cImgSize').value = IMGO.size ?? '1024x1024'; $('cImgBoost').checked = !!IMGO.boost; $('cImgText').checked = !!IMGO.text;
-  $('cInp').placeholder = IMGO.on ? 'Deskripsikan gambar yang ingin dibuat… (mode gambar aktif)' : 'Tanya apa saja… rumus, hitungan, SQL, Excel. Tempel gambar dengan Ctrl+V. Ketik /gambar … untuk membuat gambar.';
+  $('cInp').placeholder = IMGO.on ? 'Deskripsikan gambar yang ingin dibuat… (mode gambar aktif)' : 'Tanya apa saja… atau minta "buatkan PPT tentang …". Ketik /ppt … untuk PowerPoint, /gambar … untuk gambar.';
   if(IMGO.on) fillImgModel();
   $('cMem').checked = cc.mem !== false; $('cMem').closest('label').title = MEM.text.trim() ? `Pakai Memori (±${memTokens(MEM.text)} token)${MEM.on ? '' : ' — Memori sedang nonaktif secara global'}` : 'Memori masih kosong: isi lewat 🧠 Memori atau ketik /ingat …';
   const box = $('cMsgs');
   if(!cc.msgs.length){
-    box.innerHTML = `<div class="empty"><h1>Tanya apa saja, termasuk rumus.</h1><p>Rumus matematika tampil rapi, rumus Excel siap disalin, dan AI bisa memakai kalkulator supaya hitungannya akurat. Pilih preset di atas sesuai kebutuhan.</p>
+    box.innerHTML = `<div class="empty"><h1>Tanya apa saja, termasuk rumus.</h1><p>Rumus tampil rapi, rumus Excel siap disalin, dan AI bisa memakai kalkulator. Minta <b>"buatkan PPT tentang …"</b> untuk langsung mendapat file PowerPoint di sini.</p>
       <div class="sugs">${SUGC.map((x,i)=>`<button class="sug" data-csug="${i}"><b>${esc(x[0])}</b>${esc(x[1])}</button>`).join('')}</div></div>`;
   } else {
     box.innerHTML = cc.msgs.map((m,i) => {
@@ -5057,9 +5180,14 @@ function crender(){
         const pr = m.final && m.final !== m.prompt ? `<div class="gprompt"><b>Prompt diperjelas:</b> ${esc(m.final)}</div>` : '';
         return `<div class="m a ${m===live?'live':''}">${pr}${m.status && m===live && !m.ids.length ? `<div class="gprompt"><span class="spin"></span> ${esc(m.status)}</div>` : ''}${gridHTML(m)}${m.meta?.length?`<div class="meta">${m.meta.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}${m!==live?`<div class="mact"><button data-cact="cprompt" data-i="${i}">Salin prompt</button><button data-cact="gagain" data-i="${i}">↻ Buat lagi</button><button data-cact="del" data-i="${i}">Hapus</button></div>`:''}</div>`;
       }
+      if(m.kind==='deck'){
+        const meta = m.meta?.length ? `<div class="meta">${m.meta.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>` : '';
+        if(m===live || !m.deck) return `<div class="m a live dmsg"><div class="dcard dwait"><span class="spin"></span><span class="dstat">${esc(m.status || 'Menyusun slide…')}</span></div></div>`;
+        return `<div class="m a dmsg">${m.content ? `<div class="md mdc">${mdHTML(m.content)}</div>` : ''}${deckView(m, i)}${meta}<div class="mact"><button data-cact="copy" data-i="${i}">Salin ringkasan</button><button data-cact="del" data-i="${i}">Hapus</button></div></div>`;
+      }
       const tr = (m.trace||[]).map(t => `<div class="toolcall">🧮 <b>${esc(t.name)}</b> <code>${esc(JSON.stringify(t.args))}</code> → <code>${esc(t.result)}</code></div>`).join('');
-      return `<div class="m a ${m===live?'live':''}">${tr}<div class="md mdc">${m===live && !m.content ? '<span class="spin"></span>' : mdHTML(m.content)}</div>${m.ids?.length ? gridHTML(m) : ''}${m.meta?.length?`<div class="meta">${m.meta.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}${m!==live?`<div class="mact"><button data-cact="copy" data-i="${i}">Salin</button><button data-cact="mem" data-i="${i}" title="Simpan teks yang diblok (atau awal jawaban) ke Memori">🧠 Ingat</button>${XLSXW.mdTables(m.content).length ? `<button data-cact="xls" data-i="${i}" title="Unduh tabel di jawaban ini sebagai Excel">⬇ Excel</button>` : ''}${i===cc.msgs.length-1?`<button data-cact="regen" data-i="${i}">↻ Ulangi</button>`:''}<button data-cact="del" data-i="${i}">Hapus</button></div>`:''}</div>`;
-    }).join('') + (cbusy ? `<div class="typing"><span>${live?.kind==='image' ? 'Membuat gambar…' : 'AI sedang menjawab…'}</span><button class="stopx" data-cstop="1">■ Hentikan</button></div>` : '');
+      return `<div class="m a ${m===live?'live':''}">${tr}<div class="md mdc">${m===live && !m.content ? '<span class="spin"></span>' : mdHTML(m.content)}</div>${m.ids?.length ? gridHTML(m) : ''}${m.meta?.length?`<div class="meta">${m.meta.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}${m!==live?`<div class="mact"><button data-cact="copy" data-i="${i}">Salin</button><button data-cact="mem" data-i="${i}" title="Simpan teks yang diblok (atau awal jawaban) ke Memori">🧠 Ingat</button>${XLSXW.mdTables(m.content).length ? `<button data-cact="xls" data-i="${i}" title="Unduh tabel di jawaban ini sebagai Excel">⬇ Excel</button>` : ''}${m.content && m.content.length > 200 ? `<button data-cact="mkppt" data-i="${i}" title="Susun jawaban ini menjadi presentasi PowerPoint">📊 Jadikan PPT</button>` : ''}${i===cc.msgs.length-1?`<button data-cact="regen" data-i="${i}">↻ Ulangi</button>`:''}<button data-cact="del" data-i="${i}">Hapus</button></div>`:''}</div>`;
+    }).join('') + (cbusy ? `<div class="typing"><span>${djob || (live?.kind==='image' ? 'Membuat gambar…' : live?.kind==='deck' ? 'Menyusun presentasi…' : 'AI sedang menjawab…')}</span><button class="stopx" data-cstop="1">■ Hentikan</button></div>` : '');
     box.scrollTop = box.scrollHeight;
   }
   $('cAtt').innerHTML = cpending.map((f,i) => `<span class="chip">${f.image?`<img src="${esc(f.image)}" alt="">`:'📄'} ${esc(f.name)}${f.chars?` · ${f.chars.toLocaleString('id-ID')} karakter`:''}<button data-rm="${i}" aria-label="Hapus lampiran">✕</button></span>`).join('');
@@ -5073,6 +5201,7 @@ function chatToMd(c){
   const out = [`# ${c.title}`, '', `_Diekspor dari UR AI BOX · ${new Date().toLocaleString('id-ID')} · preset: ${PRESETS[c.preset]?.name||c.preset}_`, ''];
   c.msgs.forEach(m => {
     if(m.kind==='image'){ out.push('## 🤖 AI', '', `> 🖼 ${(m.ids||[]).length} gambar dibuat dari prompt: ${m.final||m.prompt}`, ''); return; }
+    if(m.kind==='deck'){ if(m.deck) out.push('## 🤖 AI', '', m.content || '', '', `> 📊 Presentasi: ${m.deck.title}`, ...m.deck.slides.map((x,k) => `> ${k+1}. ${x.title || x.layout}`), ''); return; }
     if(m.role==='user'){ out.push('## 🧑 Kamu', '', m.content || ''); (m.files||[]).forEach(f => out.push('', `> 📄 Lampiran: ${f.name}`)); }
     else if(m.role==='assistant'){ out.push('## 🤖 AI', ''); (m.trace||[]).forEach(t => out.push(`> 🧮 ${t.name} ${JSON.stringify(t.args)} → ${t.result}`)); if(m.trace?.length) out.push(''); out.push(m.content || ''); }
     out.push('');
@@ -5132,14 +5261,24 @@ $('sysSave').addEventListener('click', () => { cc.system = $('sysTxt').value.tri
 $('sysReset').addEventListener('click', () => { $('sysTxt').value = PRESETS[cc.preset==='custom'?'umum':cc.preset].sys; });
 $('cMdOut').addEventListener('click', () => { if(!cc.msgs.length) return toast('Chat masih kosong'); saveFile(safeName(cc.title,'chat') + '.md', chatToMd(cc), 'text/markdown;charset=utf-8'); });
 $('cMdIn').addEventListener('click', cimport);
+$('cMsgs').addEventListener('change', e => {
+  const t = e.target.closest('[data-dtheme]'); if(!t) return;
+  const m = cc.msgs[+t.dataset.dtheme]; if(!m) return;
+  m.theme = CTHEME = t.value; LS.set('uraibox_chat_theme', CTHEME); csave(); crender();
+});
 $('cMsgs').addEventListener('click', e => {
+  const z = e.target.closest('[data-dz]'); if(z){ const [i, k] = z.dataset.dz.split(':').map(Number); if(cc.msgs[i]?.deck) deckZoom(cc.msgs[i], k); return; }
   const s = e.target.closest('[data-csug]'); if(s){ const x = SUGC[+s.dataset.csug]; cc.preset = x[2]; cc.tools = PRESETS[x[2]].tools; $('cInp').value = x[1]; crender(); $('cInp').focus(); return; }
   if(e.target.closest('[data-cstop]')){ cctrl?.abort(); return; }
   const a = e.target.closest('[data-cact]'); if(!a) return;
   const i = +a.dataset.i, m = cc.msgs[i];
-  if(a.dataset.cact==='copy') copyText(m.content);
+  if(a.dataset.cact==='copy') copyText(m.kind==='deck' ? [m.deck.title, ...m.deck.slides.map((x,k) => `${k+1}. ${x.title || x.layout}`)].join('\n') : m.content);
+  if(a.dataset.cact==='pptx'){ deckDownload(m, a); return; }
+  if(a.dataset.cact==='dimg'){ deckImages(m); return; }
+  if(a.dataset.cact==='toslide'){ deckFull(m.deck).then(d => { window.Slides.addDeck(d, m.theme, 'Dibuka dari Chat', true); showView('slides'); }); return; }
+  if(a.dataset.cact==='mkppt' && !cbusy){ genChatDeck('Susun presentasi dari jawaban AI berikut. Pertahankan fakta, angka, dan urutannya.', {source:m.content, label:'📊 Jadikan PPT dari jawaban di atas'}); return; }
   if(a.dataset.cact==='mem'){ const sel = String(window.getSelection?.() || '').trim(); memRemember(sel || m.content.replace(/[#*_`>|]/g,'').slice(0, 300), 'chat'); }
-  if(a.dataset.cact==='del'){ (m.ids||[]).forEach(id => idb.del('cimg:' + id)); cc.msgs.splice(i,1); csave(); crender(); }
+  if(a.dataset.cact==='del'){ (m.ids||[]).forEach(id => idb.del('cimg:' + id)); (m.deck?.slides||[]).forEach(x => x.imgId && idb.del('cimg:' + x.imgId)); cc.msgs.splice(i,1); csave(); crender(); }
   if(a.dataset.cact==='cprompt') copyText(m.final || m.prompt);
   if(a.dataset.cact==='xls'){ const t = XLSXW.mdTables(m.content); XLSXW.saveXlsx(cc.title || 'chat', t.map((rows, k) => ({name: t.length > 1 ? 'Tabel ' + (k+1) : 'Tabel', rows}))).then(() => toast(`Excel diunduh ✓ (${t.length} tabel)`)).catch(e => toast('Gagal: ' + e.message, 3500)); }
   if(a.dataset.cact==='gagain' && !cbusy) genChatImages(m.prompt, {fromRegen:true});
@@ -5160,7 +5299,7 @@ registerView('chat', {
   sideHTML(){ return '<h4>Chat</h4>' + chats.map(x => `<div class="hi ${x===cc?'on':''}" data-id="${esc(x.id)}" role="button" tabindex="0"><span>💬 ${esc(x.title)}</span><button class="x" data-del="${esc(x.id)}" aria-label="Hapus">✕</button></div>`).join(''); },
   sideClick(e){
     const del = e.target.closest('[data-del]');
-    if(del){ e.stopPropagation(); chats.find(x => x.id===del.dataset.del)?.msgs.forEach(m => (m.ids||[]).forEach(id => idb.del('cimg:' + id))); chats = chats.filter(x => x.id!==del.dataset.del); if(!chats.includes(cc)){ if(chats.length) cc = chats[0]; else return cnew('umum'); } csave(); crender(); return; }
+    if(del){ e.stopPropagation(); chats.find(x => x.id===del.dataset.del)?.msgs.forEach(m => [...(m.ids||[]), ...(m.deck?.slides||[]).map(x => x.imgId).filter(Boolean)].forEach(id => idb.del('cimg:' + id))); chats = chats.filter(x => x.id!==del.dataset.del); if(!chats.includes(cc)){ if(chats.length) cc = chats[0]; else return cnew('umum'); } csave(); crender(); return; }
     const it = e.target.closest('[data-id]'); if(it && !cbusy){ cc = chats.find(x => x.id===it.dataset.id); crender(); }
   },
 });

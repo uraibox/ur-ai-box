@@ -17,6 +17,7 @@ You can add several platforms and pick models from any of them.
 
 - Choose a **Preset**: *Asisten umum* (general assistant), *Matematika & statistik* (math & statistics), *Rumus Excel & Google Sheets* (spreadsheet formulas), *SQL*, *Hitung bisnis & keuangan* (business & finance math), or your own instructions.
 - **🖼 Mode gambar** (image mode): generate images from text (needs an image model).
+- **📊 PowerPoint in the chat**: type *"make a presentation about …"*, *"buatkan PPT tentang …"* or `/ppt …`. Slide previews appear in the chat; pick a **Tema** (theme), click a slide to enlarge it, then **⬇ Unduh .pptx** (download). Ask for changes such as *"turn slide 3 into a table"*. Long AI answers get a **📊 Jadikan PPT** (make a deck) button. **↗ Edit detail di Slide** (open in the Slide tab) is optional.
 - **⋯ Lainnya** (More): calculator tool for the AI, use Memory, AI instructions, Markdown import/export.
 - Attach files (PDF/DOCX/CSV/TXT) with the paperclip, or paste an image with Ctrl+V.
 

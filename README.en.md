@@ -25,6 +25,7 @@ Most AI tools are paid containers: one subscription per tool, locked to one prov
 - Clean Markdown answers, math (KaTeX), tables, code blocks
 - Presets: general assistant, math & statistics, Excel/Google Sheets formulas, SQL, business math
 - Calculator tool for the AI (accurate numbers), PDF/DOCX/CSV/image attachments, image generation
+- **Make a PowerPoint right in the chat**: *"make a presentation about …"* or `/ppt …` → preview, pick a theme, download .pptx
 - Import/export conversations as Markdown
 
 ### 🎬 Video
@@ -41,7 +42,7 @@ Most AI tools are paid containers: one subscription per tool, locked to one prov
 - Brief, document or CSV → a **PowerPoint (.pptx)** deck with speaker notes
 - **Native PowerPoint charts** you can edit: column, bar, line, pie, doughnut
 - Layouts: title, section, bullets, image + text, two columns, key numbers, steps, cards, table, quote, closing
-- AI image per slide, 4 themes, revise through chat, Markdown import/export, export chart data to Excel
+- AI image per slide, 7 themes, revise through chat, Markdown import/export, export chart data to Excel
 
 ### More
 - **🧠 Memory** — personal context the AI can use

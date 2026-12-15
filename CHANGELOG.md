@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — PPT langsung dari Chat (Desember 2026)
+
+- 💬 **Chat bisa langsung membuat PowerPoint**: tulis *"buatkan PPT tentang …"* atau `/ppt …`. Preview slide tampil di chat, ganti tema, lalu ⬇ unduh .pptx tanpa pindah ke tab Slide
+- Revisi lewat chat (*"ubah slide 3 jadi tabel"*), tombol **📊 Jadikan PPT** di jawaban AI, dan **🖼 Buat gambar** untuk slide yang punya ide gambar
+- 📊 **Tema baru**: Ivory Hangat (bawaan), Modern Indigo, Teal Profesional, Editorial Mono, Arang Hangat, plus Minimal Biru dan Gelap Elegan. Judul memakai font serif (Georgia) pada tema Ivory, Editorial, dan Arang
+- Deck lama yang memakai tema yang sudah dihapus otomatis memakai Ivory Hangat
+
 ## 1.1.0 — UR AI BOX (Desember 2026)
 
 - Nama baru: **UR AI BOX** — logo, ikon, judul, dan dokumentasi

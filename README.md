@@ -25,6 +25,7 @@ Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunc
 - Jawaban Markdown rapi, rumus matematika (KaTeX), tabel, blok kode
 - Preset: asisten umum, matematika & statistik, rumus Excel/Google Sheets, SQL, hitung bisnis
 - Alat kalkulator untuk AI (angka akurat), lampiran PDF/DOCX/CSV/gambar, mode buat gambar
+- **Buat PowerPoint langsung dari chat**: *"buatkan PPT tentang …"* atau `/ppt …` → preview, pilih tema, unduh .pptx
 - Impor/ekspor percakapan sebagai Markdown
 
 ### 🎬 Video
@@ -41,7 +42,7 @@ Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunc
 - Brief atau dokumen/CSV → deck **PowerPoint (.pptx)** lengkap dengan catatan pembicara
 - **Grafik asli PowerPoint** yang bisa diedit: column, bar, line, pie, doughnut
 - Layout: judul, bagian, poin, gambar+teks, dua kolom, angka kunci, langkah/alur, kartu, tabel, kutipan, penutup
-- Gambar AI per slide, 4 tema, revisi lewat chat, impor/ekspor Markdown, ekspor data grafik ke Excel
+- Gambar AI per slide, 7 tema, revisi lewat chat, impor/ekspor Markdown, ekspor data grafik ke Excel
 
 ### Lainnya
 - **🧠 Memori** — konteks pribadi yang ikut dipakai AI

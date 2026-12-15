@@ -15,6 +15,7 @@ Kamu bisa menambahkan beberapa platform sekaligus dan memilih model dari mana sa
 
 - Pilih **Preset**: Asisten umum, Matematika & statistik, Rumus Excel & Google Sheets, SQL, Hitung bisnis & keuangan, atau instruksi sendiri.
 - **🖼 Mode gambar**: membuat gambar dari teks (butuh model gambar).
+- **📊 PPT langsung di chat**: tulis *"buatkan PPT 8 slide tentang …"* atau `/ppt …`. Preview slide muncul di chat; pilih **Tema**, klik slide untuk memperbesar, lalu **⬇ Unduh .pptx**. Minta revisi seperti *"ubah slide 3 jadi tabel"*. Jawaban AI yang panjang punya tombol **📊 Jadikan PPT**. **↗ Edit detail di Slide** bersifat opsional.
 - **⋯ Lainnya**: alat kalkulator untuk AI, pakai Memori, instruksi AI, impor/ekspor Markdown.
 - Lampirkan file (PDF/DOCX/CSV/TXT) dengan ikon klip, atau tempel gambar dengan Ctrl+V.
 
