@@ -107,3 +107,7 @@ Full guide (Docker + Nginx, Caddy with automatic HTTPS, access control): **[docs
 ## 📦 Third-party libraries (embedded in `index.html`)
 
 [marked](https://github.com/markedjs/marked) (MIT) · [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0) · [KaTeX](https://github.com/KaTeX/KaTeX) (MIT) · [PptxGenJS](https://github.com/gitbrent/PptxGenJS) (MIT) · [JSZip](https://github.com/Stuk/jszip) (MIT / GPLv3)
+
+## 📄 License
+
+[MIT](LICENSE) — free to use, modify and share, including commercially, as long as the copyright notice is kept. Third-party libraries keep their own licenses.

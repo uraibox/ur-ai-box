@@ -100,3 +100,7 @@ Panduan lengkap (Docker + Nginx, Caddy + HTTPS otomatis, membatasi akses): **[do
 ## 📦 Pustaka pihak ketiga (tertanam di `index.html`)
 
 [marked](https://github.com/markedjs/marked) (MIT) · [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0) · [KaTeX](https://github.com/KaTeX/KaTeX) (MIT) · [PptxGenJS](https://github.com/gitbrent/PptxGenJS) (MIT) · [JSZip](https://github.com/Stuk/jszip) (MIT / GPLv3)
+
+## 📄 Lisensi
+
+[MIT](LICENSE) — bebas dipakai, diubah, dan dibagikan, termasuk untuk keperluan komersial, selama menyertakan pemberitahuan hak cipta. Pustaka pihak ketiga tetap memakai lisensinya masing-masing.
