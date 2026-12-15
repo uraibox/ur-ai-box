@@ -1,0 +1,6 @@
+# akhir baris: LF untuk semua (aman di VPS Linux), CRLF hanya untuk skrip Windows
+* text=auto eol=lf
+*.bat text eol=crlf
+*.html text eol=lf
+*.png binary
+*.jpg binary

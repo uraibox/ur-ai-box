@@ -1,0 +1,92 @@
+<p align="center">
+  <img src="assets/logo-wordmark.svg" alt="RStudio" width="420">
+</p>
+
+<p align="center"><b>Studio AI di browser untuk membuat teks, video, dan presentasi — satu file HTML, tanpa instalasi.</b></p>
+
+---
+
+**RStudio** menggabungkan tiga alat kerja dalam satu halaman: **💬 Chat**, **🎬 Video**, dan **📊 Slide**.
+Semua berjalan di browser dan terhubung ke platform AI pilihanmu (OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Groq, DeepSeek, Mistral, Ollama/LM Studio lokal, atau gateway OpenAI-compatible lain) memakai API key milikmu sendiri.
+
+> ℹ️ Proyek independen. Tidak berafiliasi dengan Posit PBC maupun RStudio IDE untuk bahasa R.
+
+## ✨ Fitur
+
+### 💬 Chat
+- Jawaban Markdown rapi, rumus matematika (KaTeX), tabel, blok kode
+- Preset: asisten umum, matematika & statistik, rumus Excel/Google Sheets, SQL, hitung bisnis
+- Alat kalkulator untuk AI (angka akurat), lampiran PDF/DOCX/CSV/gambar, mode buat gambar
+- Impor/ekspor percakapan sebagai Markdown
+
+### 🎬 Video
+- **Tulis deskripsi → jadi video.** Dua gaya:
+  - **Teks & grafis** — AI menulis naskah adegan, video dirender di browser (tanpa API video): judul, poin, tabel, animasi
+  - **AI sinematik** — video realistis lewat API video (format OpenAI `/videos`, Seedance/BytePlus Ark, atau generik)
+- **Durasi bebas** — hingga 1 jam untuk Teks & grafis; klip AI yang lebih panjang dari batas model dibuat beberapa klip lalu **digabung otomatis**
+- **📁 Asset** — upload gambar & klip sebagai latar adegan, **logo** di pojok video, gambar referensi untuk AI video
+- **🎵 Musik latar** (4 gaya buatan sendiri, bebas hak cipta, atau unggah sendiri), **🔊 efek suara** & **narasi AI**
+- **✨ Edit dengan AI** — "buat lebih singkat, musik semangat, ubah ke potret" → versi baru, versi lama tetap ada
+- Ukuran lanskap 16:9, potret 9:16, persegi 1:1 · unduh MP4
+
+### 📊 Slide
+- Brief atau dokumen/CSV → deck **PowerPoint (.pptx)** lengkap dengan catatan pembicara
+- **Grafik asli PowerPoint** yang bisa diedit: column, bar, line, pie, doughnut
+- Layout: judul, bagian, poin, gambar+teks, dua kolom, angka kunci, langkah/alur, kartu, tabel, kutipan, penutup
+- Gambar AI per slide, 4 tema, revisi lewat chat, impor/ekspor Markdown, ekspor data grafik ke Excel
+
+### Lainnya
+- **🧠 Memori** — konteks pribadi yang ikut dipakai AI
+- **📊 Pemakaian AI** — token & estimasi biaya per model, ekspor CSV
+- Multi-platform AI sekaligus; semua data tersimpan di browser pengguna
+
+## 🚀 Mulai cepat
+
+**Cara 1 — langsung buka:** unduh `index.html`, buka di Chrome / Edge / Brave.
+
+**Cara 2 — server lokal (disarankan):** butuh Python 3.
+
+```bash
+# Windows
+jalankan-lokal.bat
+
+# Linux / macOS
+./jalankan-lokal.sh
+```
+
+Buka <http://127.0.0.1:8770/>, klik **⚙ Pengaturan AI**, tambahkan platform AI dan API key-mu, lalu mulai.
+
+## 🖥 Pasang di server sendiri (VPS)
+
+```bash
+git clone https://github.com/RStudio-AI/rstudio.git
+cd rstudio/deploy
+docker compose up -d        # → http://<ip-server>:8080
+```
+
+Panduan lengkap (Docker + Nginx, Caddy + HTTPS otomatis, membatasi akses): **[docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md)**
+
+## 📚 Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [docs/PANDUAN-PENGGUNA.md](docs/PANDUAN-PENGGUNA.md) | Cara pakai Chat, Video, Slide, pengaturan API |
+| [docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md) | Memasang di VPS / server lokal |
+| [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Cara kerja, penyimpanan data, dan rencana backend |
+| [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
+
+## 🔒 Privasi & keamanan
+
+- **API key disimpan di browser pengguna** (localStorage) — tidak pernah dikirim ke server tempat RStudio di-host.
+- Permintaan AI dikirim langsung dari browser ke platform AI yang kamu pilih.
+- Riwayat chat, deck, video, dan asset tersimpan lokal di browser (localStorage & IndexedDB).
+- Saat di-host untuk banyak orang, batasi akses (sandi/VPN) — lihat panduan deploy.
+
+## 🧰 Kebutuhan
+
+- Browser modern: Chrome, Edge, atau Brave terbaru (dibutuhkan untuk perekaman video MP4).
+- API key dari salah satu platform AI. Fitur non-AI (impor/ekspor, video Teks & grafis dengan naskah manual) tetap jalan tanpa API key.
+
+## 📦 Pustaka pihak ketiga (tertanam di `index.html`)
+
+[marked](https://github.com/markedjs/marked) (MIT) · [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0) · [KaTeX](https://github.com/KaTeX/KaTeX) (MIT) · [PptxGenJS](https://github.com/gitbrent/PptxGenJS) (MIT) · [JSZip](https://github.com/Stuk/jszip) (MIT / GPLv3)

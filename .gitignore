@@ -1,0 +1,14 @@
+# rahasia & data lokal — jangan di-commit
+.env
+*.key
+deploy/.htpasswd
+*.pptx
+*.xlsx
+*.mp4
+*.webm
+*.csv
+*-flow.json
+
+# sistem
+.DS_Store
+Thumbs.db

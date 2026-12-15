@@ -1,0 +1,6 @@
+@echo off
+REM RStudio - server lokal di http://127.0.0.1:8770
+REM Tutup jendela ini untuk menghentikan server.
+cd /d "%~dp0"
+start "" "http://127.0.0.1:8770/"
+python -m http.server 8770 --bind 127.0.0.1
