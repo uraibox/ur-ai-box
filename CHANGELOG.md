@@ -8,12 +8,13 @@
 - **60+ ikon garis** buatan sendiri, ikut tersemat di .pptx
 - **Tema baru**: Navy Bold (navy, merah, amber) dan Biru Cerah (biru bergradasi), keduanya dengan font Poppins; sampul dan penutup bergradasi
 - Preview di aplikasi memakai bentuk yang sama dengan file .pptx
+- Tema bawaan sekarang **Navy Bold**; AI diarahkan ke layout visual, slide pembatas kosong di deck pendek dibuang, ikon diisi otomatis
 
 ## 1.2.0 — PPT langsung dari Chat (Desember 2026)
 
 - 💬 **Chat bisa langsung membuat PowerPoint**: tulis *"buatkan PPT tentang …"* atau `/ppt …`. Preview slide tampil di chat, ganti tema, lalu ⬇ unduh .pptx tanpa pindah ke tab Slide
 - Revisi lewat chat (*"ubah slide 3 jadi tabel"*), tombol **📊 Jadikan PPT** di jawaban AI, dan **🖼 Buat gambar** untuk slide yang punya ide gambar
-- 📊 **Tema baru**: Ivory Hangat (bawaan), Modern Indigo, Teal Profesional, Editorial Mono, Arang Hangat, plus Minimal Biru dan Gelap Elegan. Judul memakai font serif (Georgia) pada tema Ivory, Editorial, dan Arang
+- 📊 **Tema baru**: Ivory Hangat, Modern Indigo, Teal Profesional, Editorial Mono, Arang Hangat, plus Minimal Biru dan Gelap Elegan. Judul memakai font serif (Georgia) pada tema Ivory, Editorial, dan Arang
 - Deck lama yang memakai tema yang sudah dihapus otomatis memakai Ivory Hangat
 
 ## 1.1.0 — UR AI BOX (Desember 2026)
