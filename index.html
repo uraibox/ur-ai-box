@@ -3011,6 +3011,7 @@ function i(e,t){return n(e,t)||a(e,t)||r()}function a(e,n){if(e){if(typeof e==`s
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let cfg = {}, S = LS.get('uraibox_settings', {});
 const serverAvail = () => !!cfg.server;
@@ -3672,7 +3673,8 @@ function memStatus(){
 
 /* --- file lokal: simpan handle di IndexedDB supaya tersambung lagi setelah reload --- */
 const idb = {
-  db(){ return new Promise((res, rej) => { const r = indexedDB.open('uraibox_studio', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  db(){ if(!this._p){ this._p = new Promise((res, rej) => { const r = indexedDB.open('uraibox', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })
+      .then(async d => {  return d; }); this._p.catch(() => { this._p = null; }); } return this._p; },
   async get(k){ try{ const d = await this.db(); return await new Promise(res => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); }catch{ return null; } },
   async set(k, v){ try{ const d = await this.db(); await new Promise(res => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); }catch{} },
   async del(k){ try{ const d = await this.db(); await new Promise(res => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = res; t.onerror = res; }); }catch{} },
