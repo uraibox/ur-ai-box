@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="assets/logo-wordmark.svg" alt="RStudio" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-wordmark-dark.svg">
+    <img src="assets/logo-wordmark.svg" alt="RStudio" width="420">
+  </picture>
 </p>
 
 <p align="center"><b>Studio AI di browser untuk membuat teks, video, dan presentasi — satu file HTML, tanpa instalasi.</b></p>
+
+<p align="center"><a href="README.en.md">English</a> · Bahasa Indonesia</p>
 
 ---
 
@@ -10,6 +15,10 @@
 Semua berjalan di browser dan terhubung ke platform AI pilihanmu (OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Groq, DeepSeek, Mistral, Ollama/LM Studio lokal, atau gateway OpenAI-compatible lain) memakai API key milikmu sendiri.
 
 > ℹ️ Proyek independen. Tidak berafiliasi dengan Posit PBC maupun RStudio IDE untuk bahasa R.
+
+## Kenapa
+
+Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunci di satu penyedia, dan pekerjaanmu tersimpan di server mereka. Padahal model yang sama tersedia lewat API, dibayar sesuai pemakaian, dari banyak penyedia. RStudio adalah studio di tengahnya — **pakai API key sendiri, campur penyedia, bayar sesuai pemakaian, data tetap di browser-mu.**
 
 ## ✨ Fitur
 
@@ -71,6 +80,7 @@ Panduan lengkap (Docker + Nginx, Caddy + HTTPS otomatis, membatasi akses): **[do
 | Dokumen | Isi |
 |---|---|
 | [docs/PANDUAN-PENGGUNA.md](docs/PANDUAN-PENGGUNA.md) | Cara pakai Chat, Video, Slide, pengaturan API |
+| [docs/en/](docs/en/USER-GUIDE.md) | Dokumentasi bahasa Inggris (User guide, Deploy, Architecture) |
 | [docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md) | Memasang di VPS / server lokal |
 | [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Cara kerja, penyimpanan data, dan rencana backend |
 | [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
