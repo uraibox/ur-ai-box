@@ -69,7 +69,7 @@ Open <http://127.0.0.1:8770/>, click **⚙ Pengaturan AI** (AI settings), add yo
 ## 🖥 Self-host on a VPS
 
 ```bash
-git clone https://github.com/RStudio-AI/ur-ai-box.git
+git clone https://github.com/uraibox/ur-ai-box.git
 cd ur-ai-box/deploy
 docker compose up -d        # → http://<server-ip>:8080
 ```

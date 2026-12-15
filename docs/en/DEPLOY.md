@@ -7,7 +7,7 @@ UR AI BOX is **one static file** (`index.html`). The server only has to deliver 
 Requires Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/RStudio-AI/ur-ai-box.git
+git clone https://github.com/uraibox/ur-ai-box.git
 cd ur-ai-box/deploy
 docker compose up -d
 ```
