@@ -4222,6 +4222,16 @@ const ICON_ALIAS = {growth:'trending-up', naik:'trending-up', up:'trending-up', 
   health:'activity', kesehatan:'activity', analytics:'chart', data:'database', eco:'leaf', energy:'sun', energi:'sun', office:'building', company:'building', perusahaan:'building', delivery:'truck',
   revenue:'money', pendapatan:'money', uang:'money', payment:'wallet', bayar:'wallet', setting:'settings', tools:'settings', faq:'question', help:'question'};
 const iconKey = n => { n = String(n||'').toLowerCase().trim().replace(/[\s_]+/g,'-'); return ICONS[n] ? n : (ICON_ALIAS[n] && ICONS[ICON_ALIAS[n]] ? ICON_ALIAS[n] : ''); };
+const ICON_WORDS = {transaksi:'cart', penjualan:'cart', sales:'cart', pelanggan:'users', user:'users', pengguna:'users', subscriber:'users', produk:'grid', product:'grid', paket:'gift',
+  harga:'tag', biaya:'money', revenue:'money', pendapatan:'money', omzet:'money', profit:'money', growth:'trending-up', pertumbuhan:'trending-up', naik:'trending-up', tumbuh:'trending-up',
+  turun:'trending-down', penurunan:'trending-down', churn:'trending-down', gagal:'alert', reject:'alert', risiko:'alert', masalah:'alert', sukses:'check', berhasil:'check', tingkat:'percent', rate:'percent',
+  persen:'percent', target:'target', tujuan:'target', strategi:'target', rekomendasi:'bulb', ide:'bulb', insight:'bulb', inovasi:'bulb', kampanye:'megaphone', promo:'megaphone', marketing:'megaphone', pemasaran:'megaphone',
+  jadwal:'calendar', timeline:'calendar', bulan:'calendar', waktu:'clock', cepat:'zap', otomatis:'zap', aplikasi:'phone', mobile:'phone', digital:'phone', sms:'chat', whatsapp:'chat', pesan:'chat', layanan:'briefcase',
+  bisnis:'briefcase', kerja:'briefcase', mitra:'partner', partner:'partner', kolaborasi:'partner', data:'database', analisis:'chart', analitik:'chart', laporan:'doc', dokumen:'doc', keamanan:'shield', aman:'shield',
+  privasi:'lock', proteksi:'shield', jaringan:'signal', internet:'globe', online:'globe', toko:'store', outlet:'store', channel:'store', kanal:'store', lokasi:'pin', wilayah:'pin', area:'pin', ai:'sparkles',
+  pelatihan:'school', edukasi:'school', kesehatan:'activity', hadiah:'gift', reward:'gift', poin:'star', loyalitas:'heart', kepuasan:'heart', kualitas:'award', evaluasi:'search', riset:'search', monitoring:'eye',
+  backup:'cloud', cloud:'cloud', penyimpanan:'cloud', musik:'music', video:'play', foto:'image', bayar:'wallet', pembayaran:'wallet', tim:'users', langkah:'flag', mulai:'rocket', peluncuran:'rocket', luncurkan:'rocket'};
+const guessIcon = t => { for(const w of String(t||'').toLowerCase().split(/[^a-z0-9]+/)){ if(ICON_WORDS[w]) return ICON_WORDS[w]; const k = iconKey(w); if(k && w.length > 2) return k; } return ''; };
 const iconSVG = (n, col) => { const k = iconKey(n); return k ? `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${ICONS[k]}</svg>` : ''; };
 const ICON_PNG = new Map();
 function iconPng(n, col){
@@ -4428,7 +4438,11 @@ ${SCHEMA}
 
 Aturan isi:
 - Satu pesan utama per slide. Judul slide maksimal 8 kata, berupa pernyataan yang jelas.
-- Slide pertama selalu "title", slide terakhir "closing".
+- Slide pertama selalu "title", slide terakhir "closing" (hanya penutup singkat: judul maks 5 kata, mis. "Terima kasih").
+  Rekomendasi, langkah berikutnya, atau rencana WAJIB jadi slide isi tersendiri SEBELUM closing (cards/steps/timeline berikon), bukan judul closing/section.
+- "section" (slide pembatas tanpa isi) HANYA untuk deck 10 slide atau lebih. Deck pendek tidak memakai section.
+- Utamakan layout visual: minimal 70% slide isi memakai stats, cards, steps, spotlight, timeline, pricing, faq, atau chart. "bullets" maksimal 1 slide per deck.
+  Poin-poin setara → cards berikon; temuan + angka → stats; urutan → steps; jadwal → timeline; ringkasan produk/ide → spotlight.
 - Variasikan layout (pakai spotlight/timeline/pricing/faq bila cocok). "stats" untuk angka penting, "steps" untuk alur, "cards" untuk 3-6 poin setara,
   "two_column" untuk perbandingan, "table" untuk data terstruktur, "image_text" untuk poin yang terbantu visual.
 - Batas: bullets maks 6 @ maks 14 kata (image_text maks 4); cards 3-6 @ teks maks 18 kata;
@@ -4438,7 +4452,7 @@ Aturan isi:
   Utamakan angka dari bagian RINGKASAN DATA OTOMATIS bila ada (sudah dihitung akurat). "line" untuk tren waktu, "column" untuk
   perbandingan kategori, "bar" untuk ranking berlabel panjang, "pie"/"doughnut" hanya untuk komposisi ≤6 bagian (1 series).
   Maks 12 kategori dan 4 series; panjang values = jumlah categories. "unit" satuan angka, "source" asal data singkat.
-  "insight" 1-3 kalimat temuan utama dari grafik (maks 18 kata). Untuk deck direksi: buka dengan ringkasan angka kunci (stats).
+  "insight" 1-3 kalimat temuan utama dari grafik (maks 18 kata). Untuk deck direksi: buka dengan ringkasan angka kunci (stats), lalu chart, lalu temuan sebagai cards berikon, lalu rekomendasi (cards/steps) dan rencana (timeline).
 - Gaya visual deck bisnis modern. Tiap slide isi boleh punya: "kicker" = label 2-4 kata di atas judul (mis. "02 · FITUR", "MARKET SIGNALS");
   "highlight" = potongan kata PERSIS dari judul yang diberi warna aksen (angka atau kata kunci, maks 5 kata);
   "takeaway" = kesimpulan 1 kalimat maks 16 kata, tampil sebagai pita di bawah slide (pakai di sekitar separuh slide isi, terutama slide angka & strategi),
@@ -4523,9 +4537,9 @@ function normalize(d, old){
     if(lay==='bullets') n.bullets = L_(x.bullets,7,160);
     if(lay==='image_text') n.bullets = L_(x.bullets,5,150);
     if(lay==='two_column') ['left','right'].forEach(k => { const c = x[k]||{}; n[k] = {heading:s_(c.heading,60), bullets:L_(c.bullets,6,140)}; });
-    if(lay==='stats') n.stats = L_(x.stats,4,null).filter(o=>o&&typeof o==='object').map(o=>({value:s_(o.value,14), label:s_(o.label,90), note:s_(o.note,90), icon:iconKey(o.icon)}));
-    if(lay==='steps') n.steps = L_(x.steps,5,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,40), text:s_(o.text,120), icon:iconKey(o.icon)}));
-    if(lay==='cards' || lay==='spotlight') n.cards = L_(x.cards,6,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,45), text:s_(o.text,150), icon:iconKey(o.icon)}));
+    if(lay==='stats') n.stats = L_(x.stats,4,null).filter(o=>o&&typeof o==='object').map(o=>({value:s_(o.value,14), label:s_(o.label,90), note:s_(o.note,90), icon:iconKey(o.icon) || guessIcon(o.label)}));
+    if(lay==='steps') n.steps = L_(x.steps,5,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,40), text:s_(o.text,120), icon:iconKey(o.icon) || guessIcon(o.title + ' ' + o.text)}));
+    if(lay==='cards' || lay==='spotlight') n.cards = L_(x.cards,6,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,45), text:s_(o.text,150), icon:iconKey(o.icon) || guessIcon(o.title + ' ' + o.text)}));
     if(lay==='spotlight'){ const p = x.panel && typeof x.panel==='object' ? x.panel : {}; n.panel = {label:s_(p.label,40), heading:s_(p.heading,70), text:s_(p.text,220), bullets:L_(p.bullets,4,110)}; }
     if(lay==='timeline') n.events = L_(x.events,6,null).filter(o=>o&&typeof o==='object').map(o=>({date:s_(o.date,24), title:s_(o.title,50), text:s_(o.text,120)}));
     if(lay==='pricing') n.tiers = L_(x.tiers,4,null).filter(o=>o&&typeof o==='object').map(o=>({name:s_(o.name,30), price:s_(o.price,20), period:s_(o.period,40), features:L_(o.features,4,90), highlight:!!o.highlight}));
@@ -4541,6 +4555,13 @@ function normalize(d, old){
     out.slides.push(n);
   });
   if(!out.slides.length) throw new Error('deck tidak punya slide');
+  /* rapikan pilihan AI: deck pendek tanpa slide pembatas kosong; poin "judul: penjelasan" menjadi kartu */
+  if(out.slides.length > 1 && out.slides.length < 10) out.slides = out.slides.filter(x => x.layout !== 'section');
+  out.slides.forEach(n => {
+    if(n.layout !== 'bullets' || n.bullets.length < 3 || n.bullets.length > 6) return;
+    const kv = n.bullets.map(b => /^(.{3,45}?)\s*[:—–]\s+(.{3,})$/.exec(String(b)));
+    if(kv.every(Boolean)){ n.layout = 'cards'; n.cards = kv.map(m => ({title:m[1].replace(/\*\*/g,''), text:m[2], icon:guessIcon(m[1] + ' ' + m[2])})); delete n.bullets; }
+  });
   // pertahankan gambar lama bila slide & prompt-nya sama
   if(old) out.slides.forEach(n => { const o = old.slides.find(z => z.image && z.title===n.title && z.layout===n.layout); if(o){ n.image=o.image; if(!n.image_prompt) n.image_prompt=o.image_prompt; } });
   return out;
