@@ -42,7 +42,7 @@ Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunc
 - Brief atau dokumen/CSV → deck **PowerPoint (.pptx)** lengkap dengan catatan pembicara
 - **Grafik asli PowerPoint** yang bisa diedit: column, bar, line, pie, doughnut
 - Layout: judul, bagian, poin, gambar+teks, dua kolom, angka kunci, langkah/alur, kartu, tabel, kutipan, penutup
-- Gambar AI per slide, 7 tema, revisi lewat chat, impor/ekspor Markdown, ekspor data grafik ke Excel
+- Gambar AI per slide, 9 tema, ikon, layout KPI/timeline/harga/FAQ, revisi lewat chat, impor/ekspor Markdown, ekspor data grafik ke Excel
 
 ### Lainnya
 - **🧠 Memori** — konteks pribadi yang ikut dipakai AI

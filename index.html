@@ -156,6 +156,7 @@ button{cursor:pointer;border:0;background:none}
 .s table{width:100%;border-collapse:collapse;font-size:1.4cqw}.s th{background:var(--ta);color:#fff;text-align:left;padding:.7cqw}.s td{padding:.7cqw;color:var(--tb);border-bottom:1px solid rgba(128,128,128,.2)}
 .s .big{position:absolute;left:6cqw;width:52%;font-weight:700;color:var(--tk)}
 .s .t,.s .big{font-family:var(--th,var(--tf))}
+.s .c{box-shadow:inset 0 0 0 .08cqw var(--tl,transparent)}
 .s .orb{position:absolute;border-radius:50%}
 .s .img{border-radius:1.2cqw;overflow:hidden;background:var(--tc);display:grid;place-items:center}
 .s .img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -4127,13 +4128,15 @@ const Calc = (() => {
 /* UR AI BOX — tampilan Slide: brief → deck → gambar → .pptx, plus impor/ekspor Markdown. */
 {
 const THEMES = {
-  ivory:{name:'Ivory Hangat',bg:'FAF9F5',card:'F0EEE6',ink:'141413',body:'3D3D3A',sec:'6B6A64',accent:'D97757',tint:'F6E3D9',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','788C5D','C2A15A','9B7BB8','8F8D86']},
-  modern:{name:'Modern Indigo',bg:'FFFFFF',card:'F5F6FA',ink:'111827',body:'374151',sec:'6B7280',accent:'4F46E5',tint:'EEF0FF',font:'Arial',pal:['4F46E5','0EA5E9','10B981','F59E0B','EC4899','8B5CF6']},
-  minimal:{name:'Minimal Biru',bg:'FFFFFF',card:'F4F4F5',ink:'18181B',body:'3F3F46',sec:'71717A',accent:'2563EB',tint:'E0EAFF',font:'Arial',pal:['2563EB','0891B2','16A34A','EA580C','7C3AED','DB2777']},
-  teal:{name:'Teal Profesional',bg:'FFFFFF',card:'F1F7F6',ink:'0F2A2A',body:'334155',sec:'64748B',accent:'0F766E',tint:'D5EFEC',font:'Arial',pal:['0F766E','2563EB','D97706','7C3AED','DB2777','65A30D']},
-  editorial:{name:'Editorial Mono',bg:'FFFFFF',card:'F4F4F2',ink:'111111',body:'333333',sec:'6B6B6B',accent:'111111',tint:'EAEAE6',font:'Arial',head:'Georgia',pal:['111111','D9480F','3B7EA1','8C8C8C','E0A526','5B5F97']},
-  arang:{name:'Arang Hangat',bg:'1F1E1C',card:'2B2A27',ink:'FAF9F5',body:'E8E6DC',sec:'B0AEA5',accent:'D97757',tint:'3A2B24',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','8FA672','D4B26A','B59AD0','B0AEA5']},
-  gelap:{name:'Gelap Elegan',bg:'111827',card:'1F2937',ink:'F9FAFB',body:'D1D5DB',sec:'9CA3AF',accent:'F43F5E',tint:'3B1D27',font:'Arial',pal:['F43F5E','38BDF8','34D399','FBBF24','A78BFA','22D3EE']},
+  ivory:{name:'Ivory Hangat',dark:'262624',hl:'E8A07F',bg:'FAF9F5',card:'F0EEE6',ink:'141413',body:'3D3D3A',sec:'6B6A64',accent:'D97757',tint:'F6E3D9',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','788C5D','C2A15A','9B7BB8','8F8D86']},
+  navy:{name:'Navy Bold',dark:'0B1F3A',hl:'F2A33A',line:'D9DEE5',grad:['0B1F3A','1E3A5F'],bg:'FFFFFF',card:'F5F7FA',ink:'0B1F3A',body:'374151',sec:'6B7280',accent:'B91C1C',tint:'FDF2F3',font:'Poppins',pal:['B91C1C','0B1F3A','F2A33A','2E9E5B','4A90C2','6B7280']},
+  biru:{name:'Biru Cerah',dark:'10348C',hl:'9EC1FA',line:'E3E6EF',grad:['10348C','2F80ED'],bg:'FFFFFF',card:'F7F9FD',ink:'1A1A1A',body:'3F3F4A',sec:'6B6B7B',accent:'2F80ED',tint:'EAF2FD',font:'Poppins',pal:['2F80ED','7C5CE6','0EA5A5','E86A9D','F2A33A','10348C']},
+  modern:{name:'Modern Indigo',dark:'1E1B4B',hl:'A5B4FC',line:'E5E7EB',bg:'FFFFFF',card:'F5F6FA',ink:'111827',body:'374151',sec:'6B7280',accent:'4F46E5',tint:'EEF0FF',font:'Arial',pal:['4F46E5','0EA5E9','10B981','F59E0B','EC4899','8B5CF6']},
+  minimal:{name:'Minimal Biru',dark:'18181B',hl:'93C5FD',line:'E4E4E7',bg:'FFFFFF',card:'F4F4F5',ink:'18181B',body:'3F3F46',sec:'71717A',accent:'2563EB',tint:'E0EAFF',font:'Arial',pal:['2563EB','0891B2','16A34A','EA580C','7C3AED','DB2777']},
+  teal:{name:'Teal Profesional',dark:'0F2A2A',hl:'5EEAD4',line:'D5E3E1',bg:'FFFFFF',card:'F1F7F6',ink:'0F2A2A',body:'334155',sec:'64748B',accent:'0F766E',tint:'D5EFEC',font:'Arial',pal:['0F766E','2563EB','D97706','7C3AED','DB2777','65A30D']},
+  editorial:{name:'Editorial Mono',dark:'111111',hl:'E0A526',line:'DDDDD8',bg:'FFFFFF',card:'F4F4F2',ink:'111111',body:'333333',sec:'6B6B6B',accent:'111111',tint:'EAEAE6',font:'Arial',head:'Georgia',pal:['111111','D9480F','3B7EA1','8C8C8C','E0A526','5B5F97']},
+  arang:{name:'Arang Hangat',dark:'3A3833',hl:'E8A07F',line:'3A3833',bg:'1F1E1C',card:'2B2A27',ink:'FAF9F5',body:'E8E6DC',sec:'B0AEA5',accent:'D97757',tint:'3A2B24',font:'Arial',head:'Georgia',pal:['D97757','6A9BCC','8FA672','D4B26A','B59AD0','B0AEA5']},
+  gelap:{name:'Gelap Elegan',dark:'273449',hl:'FBBF24',line:'374151',bg:'111827',card:'1F2937',ink:'F9FAFB',body:'D1D5DB',sec:'9CA3AF',accent:'F43F5E',tint:'3B1D27',font:'Arial',pal:['F43F5E','38BDF8','34D399','FBBF24','A78BFA','22D3EE']},
 };
 const DEF_THEME = 'ivory', themeOf = k => THEMES[k] || THEMES[DEF_THEME];
 const SUGS = [
@@ -4142,6 +4145,255 @@ const SUGS = [
   ['Proposal kerja sama','Proposal kerja sama bundling dengan partner OTT: latar belakang, tujuan, konstruksi produk, proyeksi.'],
   ['Materi training','Materi training 10 slide "Dasar prompt engineering" untuk karyawan non-teknis.'],
 ];
+
+/* ================= ikon (garis 24×24, gaya outline, digambar khusus untuk UR AI BOX) ================= */
+const ICONS = {
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  chevron:'<path d="M9.5 6l6 6-6 6"/>',
+  'arrow-right':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.2c2.1.6 3.5 2.6 3.5 5.8"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  chart:'<path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/><rect x="10.5" y="7" width="3" height="10" rx=".5"/><rect x="15" y="4" width="3" height="13" rx=".5"/>',
+  'trending-up':'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  'trending-down':'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  rocket:'<path d="M9.5 14.5L7 12c1.8-4.8 5.4-8 12-9-.9 6.6-4.2 10.2-9 12z"/><path d="M7 12H4l2.5-3.5H10M12 17v3l3.5-2.5V14"/><path d="M5 16c-1.5 1-2 3-2 5 2 0 4-.5 5-2"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 018 0V11"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/>',
+  cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+  money:'<circle cx="12" cy="12" r="9"/><path d="M15 8.8c-.6-.8-1.7-1.3-3-1.3-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.5M12 5.5v13"/>',
+  tag:'<path d="M3 12V4.5A1.5 1.5 0 014.5 3H12l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+  percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  heart:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0112 7a4.3 4.3 0 018 2.8C20 15.4 12 20 12 20z"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  chat:'<path d="M20 14.5a1.5 1.5 0 01-1.5 1.5H10l-5 4v-4H5.5A1.5 1.5 0 014 14.5v-9A1.5 1.5 0 015.5 4h13A1.5 1.5 0 0120 5.5z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  cloud:'<path d="M7 18.5a4.5 4.5 0 01-.6-9A6 6 0 0118 9a4.75 4.75 0 01-.5 9.5z"/>',
+  download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
+  upload:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14"/>',
+  settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  zap:'<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>',
+  flag:'<path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/>',
+  store:'<path d="M4 11v9h16v-9"/><path d="M3 10l1.8-5.5h14.4L21 10c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5z"/><path d="M10 20v-4.5h4V20"/>',
+  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  doc:'<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',
+  music:'<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5v2M3 12.5h18"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4 7 4 7 6s3 2 5 2c2 0 5 0 5-2s-3.5-2-5 2"/>',
+  cart:'<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.3"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  refresh:'<path d="M20 11a8 8 0 00-14.3-4.6L4 8.5M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0014.3 4.6l1.7-2.1M20 20v-4.5h-4.5"/>',
+  link:'<path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/>',
+  alert:'<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.4"/>',
+  megaphone:'<path d="M3.5 10v4a1 1 0 001 1H7l8 4.5v-15L7 9H4.5a1 1 0 00-1 1z"/><path d="M18 9a4 4 0 010 6M8 15l1.5 5h2.5l-1-4.5"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/>',
+  signal:'<path d="M5 12.5a10 10 0 0114 0M8 15.5a6 6 0 018 0M2 9.5a14 14 0 0120 0"/><path d="M12 19v.1"/>',
+  sparkles:'<path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+  partner:'<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+  home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+  truck:'<path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  school:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+  activity:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  database:'<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 16.8v.4"/>',
+  leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  building:'<rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12h-5M7.5 7h4M7.5 11h4M7.5 15h4M9.5 21v-3"/>',
+};
+const ICON_ALIAS = {growth:'trending-up', naik:'trending-up', up:'trending-up', increase:'trending-up', turun:'trending-down', down:'trending-down', decline:'trending-down', loss:'trending-down',
+  people:'users', team:'users', customer:'users', customers:'users', pelanggan:'users', community:'users', person:'user', harga:'tag', price:'tag', pricing:'tag', discount:'percent', diskon:'percent',
+  promo:'megaphone', campaign:'megaphone', announcement:'megaphone', time:'clock', waktu:'clock', date:'calendar', schedule:'calendar', jadwal:'calendar', idea:'bulb', ide:'bulb', insight:'bulb',
+  security:'shield', secure:'shield', aman:'shield', privacy:'lock', mobile:'phone', app:'phone', smartphone:'phone', message:'chat', sms:'chat', whatsapp:'chat', email:'mail', web:'globe', internet:'globe',
+  storage:'cloud', backup:'cloud', speed:'zap', fast:'zap', cepat:'zap', goal:'target', tujuan:'target', launch:'rocket', location:'pin', map:'pin', lokasi:'pin', file:'doc', document:'doc', report:'doc',
+  photo:'image', foto:'image', video:'play', audio:'music', business:'briefcase', bisnis:'briefcase', reward:'gift', bonus:'gift', hadiah:'gift', buy:'cart', beli:'cart', shop:'store', toko:'store',
+  sync:'refresh', renew:'refresh', warning:'alert', risk:'alert', risiko:'alert', prize:'award', quality:'award', ai:'sparkles', network:'signal', jaringan:'signal', education:'school', pendidikan:'school',
+  health:'activity', kesehatan:'activity', analytics:'chart', data:'database', eco:'leaf', energy:'sun', energi:'sun', office:'building', company:'building', perusahaan:'building', delivery:'truck',
+  revenue:'money', pendapatan:'money', uang:'money', payment:'wallet', bayar:'wallet', setting:'settings', tools:'settings', faq:'question', help:'question'};
+const iconKey = n => { n = String(n||'').toLowerCase().trim().replace(/[\s_]+/g,'-'); return ICONS[n] ? n : (ICON_ALIAS[n] && ICONS[ICON_ALIAS[n]] ? ICON_ALIAS[n] : ''); };
+const iconSVG = (n, col) => { const k = iconKey(n); return k ? `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${ICONS[k]}</svg>` : ''; };
+const ICON_PNG = new Map();
+function iconPng(n, col){
+  const k = iconKey(n); if(!k) return Promise.resolve('');
+  const id = k + '|' + col; if(ICON_PNG.has(id)) return ICON_PNG.get(id);
+  const p = new Promise(res => {
+    const im = new Image();
+    im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 192; c.getContext('2d').drawImage(im, 0, 0, 192, 192); res(c.toDataURL('image/png')); };
+    im.onerror = () => res('');
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="192" height="192" fill="none" stroke="#${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`);
+  });
+  ICON_PNG.set(id, p); return p;
+}
+const GRAD = new Map();
+function gradPng(a, b){
+  const id = a + b; if(GRAD.has(id)) return GRAD.get(id);
+  const c = document.createElement('canvas'); c.width = 1600; c.height = 900;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 1600, 900); gr.addColorStop(0, '#' + a); gr.addColorStop(1, '#' + b);
+  g.fillStyle = gr; g.fillRect(0, 0, 1600, 900); const u = c.toDataURL('image/jpeg', 0.92); GRAD.set(id, u); return u;
+}
+
+/* ================= model slide modern: satu daftar bentuk (ops) → preview HTML & .pptx sama persis ================= */
+const oBox = (x,y,w,h,fill,o={}) => ({t:'box',x,y,w,h,fill,...o});
+const oTx = (s,x,y,w,h,o={}) => ({t:'text',s,x,y,w,h,...o});
+const fitPt = (t, w, max) => Math.max(16, Math.min(max, Math.floor(w * 72 / (Math.max(1, String(t||'').length) * 0.64))));
+const oIc = (name,x,y,w,color) => ({t:'icon',name,x,y,w,color});
+const oCard = (T,x,y,w,h,fill) => oBox(x,y,w,h,fill||T.card,{line:fill && fill!==T.card ? '' : (T.line||''), r:0.16});
+const oBadge = (x,y,dd,fill,icon,col,label) => iconKey(icon)
+  ? [oBox(x,y,dd,dd,fill,{shape:'ellipse'}), oIc(icon,x+dd*0.25,y+dd*0.25,dd*0.5,col)]
+  : [oBox(x,y,dd,dd,fill,{shape:'ellipse'}), oTx(String(label??''),x,y,dd,dd,{size:Math.round(dd*24),bold:true,color:col,align:'center',va:'middle',fit:'none'})];
+function titleRuns(t, hl, T){
+  t = String(t||''); const k = hl ? t.toLowerCase().indexOf(String(hl).toLowerCase()) : -1;
+  if(k < 0) return t;
+  return [{text:t.slice(0,k), color:T.ink}, {text:t.slice(k, k+hl.length), color:T.accent}, {text:t.slice(k+hl.length), color:T.ink}].filter(r => r.text);
+}
+/* kepala slide (kicker, judul dua warna, subjudul), pita "Intinya", dan kaki (sumber, nomor) */
+function headOps(sl, d, i, T){
+  const ops = [], HF = T.head || T.font; let y;
+  if(sl.kicker){ ops.push(oTx(sl.kicker.toUpperCase(), M, 0.4, W-2*M, 0.3, {size:11, bold:true, color:T.accent, cs:3, fit:'none'})); y = 0.72; } else y = 0.5;
+  ops.push(oTx(titleRuns(sl.title, sl.highlight, T), M, y, W-2*M, 0.72, {size:28, bold:true, color:T.ink, face:HF, va:'middle'}));
+  y += 0.74;
+  if(sl.subtitle){ ops.push(oTx(sl.subtitle, M, y, W-2*M, 0.42, {size:15, color:T.sec})); y += 0.6; } else y += 0.12;
+  let bottom = H - 0.65;
+  if(sl.takeaway){
+    const by = H - 1.3, bh = 0.62, dk = T.dark || T.ink;
+    ops.push(oBox(M, by, W-2*M, bh, dk, {r:bh/2}), oBox(M+0.07, by+0.07, 2.1, bh-0.14, T.accent, {r:(bh-0.14)/2}),
+      oTx(sl.takeaway_label || 'Intinya', M+0.07, by+0.07, 2.1, bh-0.14, {size:15, bold:true, color:'FFFFFF', align:'center', va:'middle', fit:'none'}),
+      oTx(sl.takeaway, M+2.45, by, W-2*M-2.75, bh, {size:15, bold:true, color:'FFFFFF', va:'middle'}));
+    bottom = by - 0.22;
+  }
+  ops.push(oTx(sl.source ? 'Sumber: ' + sl.source : (d.title || ''), M, H-0.45, 10, 0.3, {size:10, color:T.sec, fit:'none'}),
+    oTx(String(i+1), W-M-1, H-0.45, 1, 0.3, {size:10, color:T.sec, align:'right', fit:'none'}));
+  return {ops, y0:y, bottom};
+}
+const BODY = {
+  stats(sl, T, y0, y1){
+    const st = sl.stats||[], k = Math.max(1, st.length), gap = 0.25, cw = (W-2*M-gap*(k-1))/k, ah = y1-y0, ch = Math.min(2.5, ah), yy = y0 + (ah-ch)/2, o = [];
+    st.forEach((x,j) => {
+      const X = M + j*(cw+gap), hl = j===0 && k>1, v = x.value||'', ic = iconKey(x.icon);
+      o.push(oCard(T, X, yy, cw, ch, hl ? T.accent : null));
+      if(ic) o.push(...oBadge(X+cw-0.9, yy+0.28, 0.62, hl ? 'FFFFFF' : (T.dark||T.ink), ic, hl ? T.accent : 'FFFFFF'));
+      o.push(oTx(v, X+0.3, yy+0.25, cw-(ic?1.3:0.6), 0.85, {size:fitPt(v, cw-(ic?1.3:0.6), 40), bold:true, color:hl?'FFFFFF':T.ink, va:'middle', fit:'none'}));
+      o.push(oTx(x.label||'', X+0.3, yy+1.2, cw-0.6, 0.62, {size:15, bold:true, color:hl?'FFFFFF':T.ink}));
+      if(x.note) o.push(oTx(x.note, X+0.3, yy+1.82, cw-0.6, ch-1.95, {size:12, color:hl ? mix('FFFFFF', T.accent, 0.22) : T.sec}));
+    });
+    return o;
+  },
+  cards(sl, T, y0, y1){
+    const cs = sl.cards||[], k = Math.max(1, cs.length), cols = k===4 ? 2 : Math.min(k,3), rows = Math.ceil(k/cols), gap = 0.25, ah = y1-y0;
+    const cw = (W-2*M-gap*(cols-1))/cols, chh = Math.min((ah-gap*(rows-1))/rows, 3.2), top = y0 + (ah-(chh*rows+gap*(rows-1)))/2, horiz = chh < 2.1, o = [];
+    cs.forEach((c,j) => {
+      const X = M + (j%cols)*(cw+gap), Y = top + Math.floor(j/cols)*(chh+gap), col = T.pal[j % T.pal.length];
+      o.push(oCard(T, X, Y, cw, chh), oBox(X+0.3, Y+0.3, 0.72, 0.72, col, {r:0.16}));
+      o.push(iconKey(c.icon) ? oIc(c.icon, X+0.47, Y+0.47, 0.38, 'FFFFFF') : oTx(String(j+1), X+0.3, Y+0.3, 0.72, 0.72, {size:18, bold:true, color:'FFFFFF', align:'center', va:'middle', fit:'none'}));
+      if(horiz) o.push(oTx(c.title||'', X+1.25, Y+0.28, cw-1.5, 0.45, {size:16, bold:true, color:T.ink, va:'middle'}), oTx(c.text||'', X+1.25, Y+0.76, cw-1.5, chh-0.9, {size:12.5, color:T.sec}));
+      else o.push(oTx(c.title||'', X+0.3, Y+1.22, cw-0.6, 0.5, {size:17, bold:true, color:T.ink}), oTx(c.text||'', X+0.3, Y+1.75, cw-0.6, chh-1.9, {size:13, color:T.sec}));
+    });
+    return o;
+  },
+  steps(sl, T, y0, y1){
+    const st = sl.steps||[], k = Math.max(1, st.length), gap = 0.5, cw = (W-2*M-gap*(k-1))/k, ah = y1-y0, ch = Math.min(2.9, ah), yy = y0 + (ah-ch)/2, o = [];
+    st.forEach((x,j) => {
+      const X = M + j*(cw+gap), ic = iconKey(x.icon);
+      o.push(oCard(T, X, yy, cw, ch), ...oBadge(X+0.28, yy+0.28, 0.66, T.dark||T.ink, ic, 'FFFFFF', j+1));
+      if(ic) o.push(oTx(String(j+1), X+cw-0.95, yy+0.2, 0.7, 0.7, {size:30, bold:true, color:mix(T.sec, T.card, 0.55), align:'right', fit:'none'}));
+      o.push(oTx(x.title||'', X+0.28, yy+1.15, cw-0.56, 0.55, {size:k<=4?17:15, bold:true, color:T.ink}), oTx(x.text||'', X+0.28, yy+1.72, cw-0.56, ch-1.85, {size:k<=4?13:12, color:T.sec}));
+      if(j < k-1) o.push(oBox(X+cw+gap/2-0.19, yy+ch/2-0.19, 0.38, 0.38, T.accent, {shape:'ellipse'}), oIc('chevron', X+cw+gap/2-0.11, yy+ch/2-0.11, 0.22, 'FFFFFF'));
+    });
+    return o;
+  },
+  timeline(sl, T, y0, y1){
+    const ev = sl.events||[], k = Math.max(1, ev.length), cw = (W-2*M+0.2)/k, ah = y1-y0, top = y0 + Math.max(0, (ah-3.6)/2), lineY = top + 0.95, o = [];
+    o.push(oBox(M, lineY-0.02, W-2*M, 0.04, T.line || mix(T.sec, T.bg, 0.6), {r:0}));
+    ev.forEach((e,j) => {
+      const X = M + j*cw, alt = j%2 ? T.accent : (T.dark||T.ink);
+      o.push(oTx(e.date||'', X, top+0.1, cw-0.25, 0.6, {size:k<=4?20:17, bold:true, color:j%2 ? T.accent : T.ink, va:'bottom'}),
+        oBox(X, lineY-0.15, 0.3, 0.3, alt, {shape:'ellipse'}), oBox(X+0.09, lineY-0.06, 0.12, 0.12, T.bg, {shape:'ellipse'}),
+        oBox(X+0.13, lineY+0.15, 0.04, 0.25, alt, {r:0}));
+      const cy = lineY + 0.4, chh = Math.max(1.2, Math.min(2.1, y1 - cy));
+      o.push(oCard(T, X, cy, cw-0.2, chh), oBox(X, cy, cw-0.2, 0.07, alt, {r:0}),
+        oTx(e.title||'', X+0.25, cy+0.25, cw-0.7, 0.55, {size:k<=4?16:14, bold:true, color:T.ink}),
+        oTx(e.text||'', X+0.25, cy+0.82, cw-0.7, chh-0.95, {size:k<=4?13:12, color:T.sec}));
+    });
+    return o;
+  },
+  pricing(sl, T, y0, y1){
+    const ts = sl.tiers||[], k = Math.max(1, ts.length), gap = 0.25, cw = (W-2*M-gap*(k-1))/k, ch = Math.min(y1-y0, 4.6), darkBg = parseInt(T.bg.slice(0,2),16) < 90, dk = darkBg ? T.accent : (T.dark||T.ink), o = [];
+    ts.forEach((t,j) => {
+      const X = M + j*(cw+gap), hl = !!t.highlight, fg = hl ? 'FFFFFF' : T.ink, sub = hl ? mix('FFFFFF', dk, 0.2) : T.body, p = t.price||'';
+      o.push(oCard(T, X, y0, cw, ch, hl ? dk : null),
+        oTx((t.name||'').toUpperCase(), X+0.35, y0+0.35, cw-0.7, 0.4, {size:12.5, bold:true, cs:2, color:hl ? (darkBg ? 'FFFFFF' : (T.hl||T.accent)) : T.accent}),
+        oTx(p, X+0.35, y0+0.8, cw-0.7, 0.85, {size:fitPt(p, cw-0.7, 34), bold:true, color:fg, va:'middle', fit:'none'}));
+      if(t.period) o.push(oTx(t.period, X+0.35, y0+1.65, cw-0.7, 0.4, {size:14, bold:true, color:fg}));
+      o.push(oBox(X+0.35, y0+2.15, cw-0.7, 0.015, hl ? mix(dk, 'FFFFFF', 0.3) : (T.line || mix(T.sec, T.card, 0.7)), {r:0}));
+      const fs = t.features||[], step = Math.min(0.5, (ch-2.45)/Math.max(1, fs.length));
+      fs.forEach((f,q) => { const Y = y0 + 2.35 + q*step; o.push(oIc('check', X+0.35, Y+0.03, 0.24, hl ? (darkBg ? 'FFFFFF' : (T.hl||T.accent)) : T.accent), oTx(f, X+0.72, Y, cw-1.05, step, {size:12.5, color:sub})); });
+    });
+    return o;
+  },
+  faq(sl, T, y0, y1){
+    const it = sl.items||[], k = Math.max(1, it.length), cols = k<=3 ? 1 : 2, rows = Math.ceil(k/cols), gap = 0.2, ah = y1-y0;
+    const cw = (W-2*M-gap*(cols-1))/cols, rh = Math.min(1.6, (ah-gap*(rows-1))/rows), o = [];
+    it.forEach((x,j) => {
+      const X = M + (j%cols)*(cw+gap), Y = y0 + Math.floor(j/cols)*(rh+gap);
+      o.push(oCard(T, X, Y, cw, rh), oBox(X, Y+0.15, 0.08, rh-0.3, T.accent, {r:0.04}),
+        oTx(x.q||'', X+0.32, Y+0.14, cw-0.55, 0.45, {size:15, bold:true, color:T.ink, va:'middle'}), oTx(x.a||'', X+0.32, Y+0.6, cw-0.55, rh-0.7, {size:12.5, color:T.sec}));
+    });
+    return o;
+  },
+  spotlight(sl, T, y0, y1){
+    const p = sl.panel||{}, ah = y1-y0, pw = 4.5, dk = T.dark||T.ink, o = [oBox(M, y0, pw, ah, dk, {r:0.28})];
+    let Y = y0 + 0.38;
+    if(p.label){ o.push(oTx(p.label.toUpperCase(), M+0.4, Y, pw-0.8, 0.32, {size:12, bold:true, cs:3, color:T.hl||T.accent})); Y += 0.45; }
+    if(p.heading){ o.push(oTx(p.heading, M+0.4, Y, pw-0.8, 0.85, {size:24, bold:true, color:'FFFFFF', face:T.head||T.font, va:'middle'})); Y += 0.95; }
+    if(p.text){ o.push(oTx(p.text, M+0.4, Y, pw-0.8, 0.9, {size:13, color:mix('FFFFFF', dk, 0.25)})); Y += 1.0; }
+    const bs = p.bullets||[], bstep = Math.min(0.55, (y0+ah-0.3-Y)/Math.max(1, bs.length));
+    bs.forEach((b,q) => o.push(oIc('check', M+0.4, Y+q*bstep+0.04, 0.24, T.hl||T.accent), oTx(b, M+0.78, Y+q*bstep, pw-1.2, bstep, {size:13, color:'FFFFFF'})));
+    const cs = sl.cards||[], k = Math.max(1, cs.length), cols = k<=3 ? 1 : 2, rows = Math.ceil(k/cols), gap = 0.22, rx = M+pw+0.3, rw = W-M-rx;
+    const cw = (rw-gap*(cols-1))/cols, chh = Math.min(1.9, (ah-gap*(rows-1))/rows);
+    cs.forEach((c,j) => {
+      const X = rx + (j%cols)*(cw+gap), Yc = y0 + Math.floor(j/cols)*(chh+gap);
+      o.push(oCard(T, X, Yc, cw, chh), ...oBadge(X+0.25, Yc+0.25, 0.62, dk, c.icon, 'FFFFFF', j+1),
+        oTx(c.title||'', X+1.05, Yc+0.22, cw-1.3, 0.45, {size:15, bold:true, color:T.ink, va:'middle'}), oTx(c.text||'', X+1.05, Yc+0.68, cw-1.3, chh-0.8, {size:12, color:T.sec}));
+    });
+    return o;
+  },
+};
+const IN = v => (v * 7.5).toFixed(3) + 'cqw', PT = v => (v / 9.6).toFixed(3) + 'cqw';
+function opsHTML(ops){
+  return ops.map(o => {
+    const pos = `position:absolute;left:${IN(o.x)};top:${IN(o.y)};width:${IN(o.w)};height:${IN(o.h ?? o.w)};`;
+    if(o.t==='box') return `<div style="${pos}background:#${o.fill};${o.line ? `border:${PT(0.75)} solid #${o.line};` : ''}border-radius:${o.shape==='ellipse' ? '50%' : IN(o.r ?? 0.12)};box-sizing:border-box"></div>`;
+    if(o.t==='icon') return `<div style="${pos}">${iconSVG(o.name, o.color)}</div>`;
+    const runs = Array.isArray(o.s) ? o.s : [{text:String(o.s ?? '')}];
+    const html = runs.map(r => r.color ? `<span style="color:#${r.color}">${esc(r.text)}</span>` : esc(r.text)).join('').replace(/\n/g, '<br>');
+    return `<div style="${pos}display:flex;flex-direction:column;justify-content:${o.va==='middle' ? 'center' : o.va==='bottom' ? 'flex-end' : 'flex-start'};text-align:${o.align||'left'};font-size:${PT(o.size||14)};color:#${o.color};font-weight:${o.bold ? 700 : 400};${o.italic ? 'font-style:italic;' : ''}${o.face ? `font-family:${o.face},var(--tf);` : ''}${o.cs ? `letter-spacing:${PT(o.cs)};` : ''}line-height:1.2;overflow:hidden"><div>${html}</div></div>`;
+  }).join('');
+}
+async function opsPptx(pres, s, ops, T){
+  for(const o of ops){
+    if(o.t==='box'){
+      const shape = o.shape==='ellipse' ? pres.ShapeType.ellipse : o.r===0 ? pres.ShapeType.rect : pres.ShapeType.roundRect;
+      s.addShape(shape, {x:o.x, y:o.y, w:o.w, h:o.h, fill:{color:o.fill}, line:o.line ? {color:o.line, width:0.75} : {type:'none'}, ...(shape===pres.ShapeType.roundRect ? {rectRadius:Math.min(o.r ?? 0.12, Math.min(o.w, o.h)/2)} : {})});
+    } else if(o.t==='icon'){
+      const u = await iconPng(o.name, o.color); if(u) s.addImage({data:u.replace(/^data:/,''), x:o.x, y:o.y, w:o.w, h:o.w});
+    } else {
+      const t = Array.isArray(o.s) ? o.s.map(r => ({text:r.text, options:{color:r.color || o.color, bold:!!o.bold}})) : String(o.s ?? '');
+      s.addText(t, {x:o.x, y:o.y, w:o.w, h:o.h, margin:0, isTextBox:true, fontFace:o.face || T.font, fontSize:o.size || 14, color:o.color || T.body, bold:!!o.bold, italic:!!o.italic,
+        align:o.align || 'left', valign:o.va || 'top', paraSpaceAfter:0, fit:o.fit || 'shrink', ...(o.cs ? {charSpacing:o.cs} : {})});
+    }
+  }
+}
 
 /* ================= prompt ================= */
 const SCHEMA = `{
@@ -4154,9 +4406,13 @@ const SCHEMA = `{
       {"layout":"bullets","title":"...","subtitle":"...","bullets":["..."],"notes":"..."},
       {"layout":"image_text","title":"...","subtitle":"...","bullets":["..."],"image_prompt":"...","notes":"..."},
       {"layout":"two_column","title":"...","left":{"heading":"...","bullets":["..."]},"right":{"heading":"...","bullets":["..."]},"notes":"..."},
-      {"layout":"stats","title":"...","stats":[{"value":"69","label":"..."}],"notes":"..."},
-      {"layout":"steps","title":"...","steps":[{"title":"...","text":"..."}],"notes":"..."},
-      {"layout":"cards","title":"...","cards":[{"title":"...","text":"..."}],"notes":"..."},
+      {"layout":"stats","kicker":"...","title":"...","highlight":"...","stats":[{"value":"69","label":"...","note":"...","icon":"users"}],"takeaway":"...","source":"...","notes":"..."},
+      {"layout":"steps","title":"...","steps":[{"title":"...","text":"...","icon":"phone"}],"notes":"..."},
+      {"layout":"cards","title":"...","cards":[{"title":"...","text":"...","icon":"cloud"}],"notes":"..."},
+      {"layout":"spotlight","title":"...","panel":{"label":"...","heading":"...","text":"...","bullets":["..."]},"cards":[{"title":"...","text":"...","icon":"star"}],"notes":"..."},
+      {"layout":"timeline","title":"...","events":[{"date":"...","title":"...","text":"..."}],"notes":"..."},
+      {"layout":"pricing","title":"...","tiers":[{"name":"...","price":"...","period":"...","features":["..."],"highlight":false}],"notes":"..."},
+      {"layout":"faq","title":"...","items":[{"q":"...","a":"..."}],"notes":"..."},
       {"layout":"table","title":"...","columns":["..."],"rows":[["..."]],"notes":"..."},
       {"layout":"chart","title":"...","subtitle":"...","chart":{"type":"column|bar|line|pie|doughnut","categories":["Jan","Feb"],"series":[{"name":"Revenue","values":[1250,1410]}],"unit":"Rp juta","source":"..."},"insight":["..."],"notes":"..."},
       {"layout":"quote","quote":"...","author":"...","notes":"..."},
@@ -4173,7 +4429,7 @@ ${SCHEMA}
 Aturan isi:
 - Satu pesan utama per slide. Judul slide maksimal 8 kata, berupa pernyataan yang jelas.
 - Slide pertama selalu "title", slide terakhir "closing".
-- Variasikan layout. "stats" untuk angka penting, "steps" untuk alur, "cards" untuk 3-6 poin setara,
+- Variasikan layout (pakai spotlight/timeline/pricing/faq bila cocok). "stats" untuk angka penting, "steps" untuk alur, "cards" untuk 3-6 poin setara,
   "two_column" untuk perbandingan, "table" untuk data terstruktur, "image_text" untuk poin yang terbantu visual.
 - Batas: bullets maks 6 @ maks 14 kata (image_text maks 4); cards 3-6 @ teks maks 18 kata;
   steps 3-5 @ teks maks 14 kata; stats 2-4 dengan value singkat; table maks 5 kolom x 6 baris.
@@ -4183,6 +4439,14 @@ Aturan isi:
   perbandingan kategori, "bar" untuk ranking berlabel panjang, "pie"/"doughnut" hanya untuk komposisi ≤6 bagian (1 series).
   Maks 12 kategori dan 4 series; panjang values = jumlah categories. "unit" satuan angka, "source" asal data singkat.
   "insight" 1-3 kalimat temuan utama dari grafik (maks 18 kata). Untuk deck direksi: buka dengan ringkasan angka kunci (stats).
+- Gaya visual deck bisnis modern. Tiap slide isi boleh punya: "kicker" = label 2-4 kata di atas judul (mis. "02 · FITUR", "MARKET SIGNALS");
+  "highlight" = potongan kata PERSIS dari judul yang diberi warna aksen (angka atau kata kunci, maks 5 kata);
+  "takeaway" = kesimpulan 1 kalimat maks 16 kata, tampil sebagai pita di bawah slide (pakai di sekitar separuh slide isi, terutama slide angka & strategi),
+  boleh disertai "takeaway_label" 1 kata (mis. "Intinya", "USP", "Pitch"); "source" = sumber data singkat bila ada.
+- "icon" WAJIB di stats, cards, steps, dan spotlight.cards. Pilih SATU nama dari: ${Object.keys(ICONS).filter(k => k!=='chevron' && k!=='arrow-right').join(', ')}.
+- Layout tambahan: "spotlight" untuk ringkasan produk/ide (panel gelap kiri: label, heading, text maks 25 kata, 2-4 bullets; kanan 2-6 kartu berikon).
+  "timeline" untuk jadwal/rencana 3-6 titik waktu (date singkat, title maks 5 kata, text maks 14 kata). "pricing" untuk paket/harga 2-4 tier
+  (features maks 4 @ 8 kata, tandai satu "highlight": true). "faq" untuk 3-6 tanya-jawab (a maks 22 kata). stats boleh punya "note" (maks 10 kata).
 - image_prompt hanya di slide "title" dan 1-3 slide "image_text". Tulis dalam bahasa Inggris:
   deskripsi visual konkret (subjek, suasana, gaya flat illustration atau foto), tanpa teks, tulisan, atau logo di gambar.
 - "notes" berisi catatan pembicara 1-3 kalimat.
@@ -4209,7 +4473,7 @@ function buildMessages(history, msg, deck, count, lang, src){
 /* ================= normalisasi deck ================= */
 const s_ = (v,n=400) => String(v ?? '').trim().slice(0,n);
 const L_ = (v,n,ln=200) => Array.isArray(v) ? v.filter(x=>x!=null&&x!=='').slice(0,n).map(x => typeof x==='object' ? x : s_(x,ln)) : [];
-const LAYOUTS = ['title','section','bullets','image_text','two_column','stats','steps','cards','table','chart','quote','closing'];
+const LAYOUTS = ['title','section','bullets','image_text','two_column','stats','steps','cards','spotlight','timeline','pricing','faq','table','chart','quote','closing'];
 const CHART_TYPES = ['column','bar','line','pie','doughnut'];
 /* angka dari teks: 1.234.567 / 1,234,567 / 1.234,5 / Rp12 jt / 12% */
 function toNum(v){
@@ -4259,9 +4523,17 @@ function normalize(d, old){
     if(lay==='bullets') n.bullets = L_(x.bullets,7,160);
     if(lay==='image_text') n.bullets = L_(x.bullets,5,150);
     if(lay==='two_column') ['left','right'].forEach(k => { const c = x[k]||{}; n[k] = {heading:s_(c.heading,60), bullets:L_(c.bullets,6,140)}; });
-    if(lay==='stats') n.stats = L_(x.stats,4,null).filter(o=>o&&typeof o==='object').map(o=>({value:s_(o.value,12), label:s_(o.label,90)}));
-    if(lay==='steps') n.steps = L_(x.steps,5,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,40), text:s_(o.text,120)}));
-    if(lay==='cards') n.cards = L_(x.cards,6,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,45), text:s_(o.text,150)}));
+    if(lay==='stats') n.stats = L_(x.stats,4,null).filter(o=>o&&typeof o==='object').map(o=>({value:s_(o.value,14), label:s_(o.label,90), note:s_(o.note,90), icon:iconKey(o.icon)}));
+    if(lay==='steps') n.steps = L_(x.steps,5,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,40), text:s_(o.text,120), icon:iconKey(o.icon)}));
+    if(lay==='cards' || lay==='spotlight') n.cards = L_(x.cards,6,null).filter(o=>o&&typeof o==='object').map(o=>({title:s_(o.title,45), text:s_(o.text,150), icon:iconKey(o.icon)}));
+    if(lay==='spotlight'){ const p = x.panel && typeof x.panel==='object' ? x.panel : {}; n.panel = {label:s_(p.label,40), heading:s_(p.heading,70), text:s_(p.text,220), bullets:L_(p.bullets,4,110)}; }
+    if(lay==='timeline') n.events = L_(x.events,6,null).filter(o=>o&&typeof o==='object').map(o=>({date:s_(o.date,24), title:s_(o.title,50), text:s_(o.text,120)}));
+    if(lay==='pricing') n.tiers = L_(x.tiers,4,null).filter(o=>o&&typeof o==='object').map(o=>({name:s_(o.name,30), price:s_(o.price,20), period:s_(o.period,40), features:L_(o.features,4,90), highlight:!!o.highlight}));
+    if(lay==='faq') n.items = L_(x.items,6,null).filter(o=>o&&typeof o==='object').map(o=>({q:s_(o.q||o.question,120), a:s_(o.a||o.answer,220)}));
+    ['kicker','highlight','takeaway','takeaway_label','source'].forEach(k => { const v = s_(x[k], k==='takeaway'?180:k==='source'?160:60); if(v) n[k] = v; });
+    if(n.highlight && !(n.title||'').toLowerCase().includes(n.highlight.toLowerCase())) delete n.highlight;
+    const empty = {spotlight:!n.cards?.length && !n.panel?.heading, timeline:!n.events?.length, pricing:!n.tiers?.length, faq:!n.items?.length}[lay];
+    if(empty){ n.layout = 'bullets'; n.bullets = []; }
     if(lay==='table'){ n.columns = L_(x.columns,5,40); n.rows = L_(x.rows,7,null).filter(Array.isArray).map(r => r.slice(0, n.columns.length||5).map(c => s_(c,80))); }
     if(lay==='quote'){ n.quote = s_(x.quote,260); n.author = s_(x.author,80); }
     if(lay==='chart'){ n.chart = normChart(x.chart || x); n.insight = L_(x.insight || x.bullets, 3, 180); if(!n.chart.series.length) { n.layout = 'bullets'; n.bullets = n.insight.length ? n.insight : ['[data grafik tidak lengkap]']; } }
@@ -4388,11 +4660,17 @@ function chartSVG(ch, T){
 }
 function slideHTML(sl, d, i, T){
   const c = h => '#' + h, pal = k => c(T.pal[k % T.pal.length]);
-  const st = `--tk:${c(T.ink)};--tb:${c(T.body)};--ts:${c(T.sec)};--ta:${c(T.accent)};--tc:${c(T.card)};--tf:${T.font},Arial,sans-serif;--th:${T.head||T.font},${T.head?'Georgia,serif':'Arial,sans-serif'};background:${c(T.bg)}`;
+  const st = `${T.line ? `--tl:${c(T.line)};` : ''}--tk:${c(T.ink)};--tb:${c(T.body)};--ts:${c(T.sec)};--ta:${c(T.accent)};--tc:${c(T.card)};--tf:${T.font},Arial,sans-serif;--th:${T.head||T.font},${T.head?'Georgia,serif':'Arial,sans-serif'};background:${c(T.bg)}`;
   const hd = `<div class="t">${esc(sl.title)}</div>${sl.subtitle?`<div class="st">${esc(sl.subtitle)}</div>`:''}`;
   const ft = `<div class="ft">${i+1}</div>`;
   const img = (pos) => `<div class="img ${sl.image?'':'ph'}" style="${pos}">${sl.image?`<img src="${esc(sl.image)}" alt="">`:(sl.image_prompt?'🖼 '+esc(sl.image_prompt.slice(0,90))+'…':'')}</div>`;
-  const L = sl.layout;
+  const L = sl.layout, G = T.grad ? `background:linear-gradient(135deg,#${T.grad[0]},#${T.grad[1]})` : '';
+  if(L==='title' && G){
+    const deco = sl.image ? `<div style="position:absolute;right:4cqw;top:5cqw;bottom:5cqw;width:38%">${img('width:100%;height:100%')}</div>`
+      : `<div class="orb" style="width:52cqw;height:52cqw;right:-12cqw;top:-12cqw;background:rgba(255,255,255,.1)"></div><div class="orb" style="width:32cqw;height:32cqw;right:-6cqw;top:31cqw;background:rgba(255,255,255,.14)"></div><div class="orb" style="width:10cqw;height:10cqw;right:23cqw;top:19cqw;background:${c(T.accent)}"></div>`;
+    return `<div class="s" style="${st};${G}">${deco}<div class="big" style="top:11cqw;font-size:1.5cqw;color:${c(T.hl||'FFFFFF')}">${esc((d.title||'').toUpperCase())}</div><div class="big" style="top:15cqw;font-size:4.6cqw;color:#fff">${esc(sl.title||d.title)}</div><div class="big" style="top:36cqw;font-size:2cqw;font-weight:400;color:rgba(255,255,255,.82)">${esc(sl.subtitle||d.subtitle)}</div></div>`;
+  }
+  if((L==='closing'||L==='section') && G) return `<div class="s" style="${st};background:linear-gradient(135deg,#${T.grad[1]},#${T.grad[0]})"><div class="big" style="top:16cqw;font-size:4.6cqw;color:#fff;width:80%">${esc(sl.title||'Terima kasih')}</div><div class="big" style="top:31cqw;font-size:2cqw;font-weight:400;color:#fff;opacity:.85;width:80%">${esc(sl.subtitle)}</div></div>`;
   if(L==='title'){
     const deco = sl.image ? `<div style="position:absolute;right:4cqw;top:5cqw;bottom:5cqw;width:38%">${img('width:100%;height:100%')}</div>`
       : `<div class="orb" style="width:50cqw;height:50cqw;right:-10cqw;top:-9cqw;background:${c(T.tint)}"></div><div class="orb" style="width:10cqw;height:10cqw;right:22cqw;top:20cqw;background:${c(T.accent)}"></div>`;
@@ -4400,17 +4678,16 @@ function slideHTML(sl, d, i, T){
   }
   if(L==='closing'||L==='section') return `<div class="s" style="${st};background:${c(T.accent)}"><div class="big" style="top:16cqw;font-size:4.6cqw;color:#fff;width:80%">${esc(sl.title||'Terima kasih')}</div><div class="big" style="top:31cqw;font-size:2cqw;font-weight:400;color:#fff;opacity:.85;width:80%">${esc(sl.subtitle)}</div></div>`;
   if(L==='quote') return `<div class="s" style="${st}"><div class="c" style="position:absolute;inset:7cqw 4.5cqw;justify-content:center;padding:4cqw 6cqw"><div style="font-size:8cqw;color:${c(T.accent)};font-weight:700;height:5cqw">“</div><div style="font-size:3cqw;font-style:italic;color:${c(T.ink)}">${esc(sl.quote)}</div><div class="p" style="margin-top:1.5cqw">${sl.author?'— '+esc(sl.author):''}</div></div>${ft}</div>`;
+  const HD = headOps(sl, d, i, T);
+  if(BODY[L]) return `<div class="s" style="${st}">${opsHTML(HD.ops)}${opsHTML(BODY[L](sl, T, HD.y0, HD.bottom))}</div>`;
   let b = '';
   const ul = a => `<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   if(L==='bullets') b = `<div class="c">${ul(sl.bullets)}</div>`;
   else if(L==='image_text') b = `<div class="c" style="flex:1.15">${ul(sl.bullets)}</div>${img('flex:1')}`;
   else if(L==='two_column') b = ['left','right'].map((k,j)=>{const x=sl[k]||{};return `<div class="c"><div class="h" style="color:${j?pal(1):c(T.accent)}">${esc(x.heading)}</div>${ul(x.bullets)}</div>`}).join('');
-  else if(L==='stats') b = (sl.stats||[]).map((x,j)=>`<div class="c" style="justify-content:center"><div class="v" style="color:${pal(j)}">${esc(x.value)}</div><div class="p">${esc(x.label)}</div></div>`).join('');
-  else if(L==='steps') b = (sl.steps||[]).map((x,j)=>`<div class="c"><div class="n" style="background:${pal(j)}">${j+1}</div><div class="h">${esc(x.title)}</div><div class="p">${esc(x.text)}</div></div>`).join('');
-  else if(L==='cards'){ const n=(sl.cards||[]).length, cols=(n===2||n===4)?2:3; b = `<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:1.6cqw;flex:1">${(sl.cards||[]).map((x,j)=>`<div class="c"><div class="h"><span style="color:${pal(j)}">${j+1}</span>&nbsp; ${esc(x.title)}</div><div class="p">${esc(x.text)}</div></div>`).join('')}</div>`; }
   else if(L==='chart'){ const ch = sl.chart || {}; b = `<div class="c" style="flex:${sl.insight?.length ? 2.2 : 1};padding:1.4cqw">${ch.unit ? `<div class="p" style="font-size:1.2cqw">${esc(ch.unit)}</div>` : ''}<div style="flex:1;min-height:0">${chartSVG(ch, T)}</div>${ch.source ? `<div class="p" style="font-size:1.1cqw">Sumber: ${esc(ch.source)}</div>` : ''}</div>` + (sl.insight?.length ? `<div class="c" style="flex:1"><div class="h" style="color:${c(T.accent)}">Insight</div>${ul(sl.insight)}</div>` : ''); }
   else if(L==='table') b = `<div style="flex:1"><table><tr>${(sl.columns||[]).map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${(sl.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-  return `<div class="s" style="${st}">${hd}<div class="body" style="${sl.subtitle?'':'top:10.5cqw'}">${b}</div>${ft}</div>`;
+  return `<div class="s" style="${st}">${opsHTML(HD.ops)}<div class="body" style="top:${IN(HD.y0)};bottom:${IN(H-HD.bottom)}">${b}</div></div>`;
 }
 function renderPreview(){
   const d = deck(), T = themeOf(cur.theme);
@@ -4435,6 +4712,7 @@ async function buildPptx(d, themeKey){
   const slide = bg => { const s = pres.addSlide(); s.background = {color: bg || T.bg}; n++; return s; };
   const box = (s,x,y,w,h,fill,shape='roundRect',r=0.12) => s.addShape(shape==='ellipse'?pres.ShapeType.ellipse:shape==='chevron'?pres.ShapeType.chevron:pres.ShapeType.roundRect, {x,y,w,h,fill:{color:fill},line:{type:'none'},...(shape==='roundRect'?{rectRadius:Math.min(r,Math.min(w,h)/2)}:{})});
   const text = (s,t,x,y,w,h,o={}) => s.addText(t, {x,y,w,h,margin:0,isTextBox:true,fontFace:o.face||T.font,fontSize:o.size||14,color:o.color||T.body,bold:!!o.bold,italic:!!o.italic,align:o.align||'left',valign:o.anchor||'top',paraSpaceAfter:o.spacing||0,fit:o.fit||'shrink'});
+  const card = (s,x,y,w,h) => s.addShape(pres.ShapeType.roundRect, {x,y,w,h,fill:{color:T.card},line:T.line?{color:T.line,width:0.75}:{type:'none'},rectRadius:Math.min(0.16,Math.min(w,h)/2)});
   const circle = (s,x,y,dd,fill,label,size=12) => { box(s,x,y,dd,dd,fill,'ellipse'); if(label!=null) text(s,String(label),x,y,dd,dd,{size,color:'FFFFFF',bold:true,align:'center',anchor:'middle',fit:'none'}); };
   const HF = T.head || T.font;
   const header = (s,sl) => { text(s,sl.title||'',M,0.5,W-2*M,0.7,{size:28,color:T.ink,bold:true,anchor:'middle',face:HF}); if(sl.subtitle) text(s,sl.subtitle,M,1.22,W-2*M,0.45,{size:15,color:T.sec}); return sl.subtitle?1.95:1.6; };
@@ -4444,13 +4722,23 @@ async function buildPptx(d, themeKey){
   const pic = async (s,url,x,y,w,h) => {
     if(!url) return;
     if(isLink(url)) url = await urlToData(url);
-    if(isLink(url)){ links++; box(s,x,y,w,h,T.card); s.addText([{text:'Gambar belum tersemat (diblokir CORS).\n', options:{color:T.sec}},{text:'Buka gambar', options:{hyperlink:{url}, color:T.accent, bold:true}}], {x,y,w,h,margin:14,align:'center',valign:'middle',fontFace:T.font,fontSize:14,isTextBox:true}); return; }
+    if(isLink(url)){ links++; card(s,x,y,w,h); s.addText([{text:'Gambar belum tersemat (diblokir CORS).\n', options:{color:T.sec}},{text:'Buka gambar', options:{hyperlink:{url}, color:T.accent, bold:true}}], {x,y,w,h,margin:14,align:'center',valign:'middle',fontFace:T.font,fontSize:14,isTextBox:true}); return; }
     const ar = await aspect(url); s.addImage({data:url.replace(/^data:/,''), x, y, w, h:w/ar, sizing:{type:'cover', w, h}});
   };
   const bl = (arr,col) => (arr||[]).map((b,k,a)=>({text:b, options:{bullet:{indent:16}, color:T.body, breakLine:k<a.length-1}}));
 
   for(const sl of d.slides){
     const L = sl.layout;
+    if(L==='title' && T.grad){
+      const s = slide(); s.background = {data: gradPng(T.grad[0], T.grad[1]).replace(/^data:/,'')};
+      if(sl.image){ await pic(s, sl.image, W-5.6, 0.6, 5.0, H-1.2); }
+      else { s.addShape(pres.ShapeType.ellipse, {x:W-5.4,y:-1.6,w:7,h:7,fill:{color:'FFFFFF',transparency:90},line:{type:'none'}}); s.addShape(pres.ShapeType.ellipse, {x:W-3.0,y:4.1,w:4.4,h:4.4,fill:{color:'FFFFFF',transparency:86},line:{type:'none'}}); circle(s,W-4.4,2.5,1.3,T.accent); }
+      const tw = sl.image ? 6.6 : 7.6;
+      text(s,(d.title||'').toUpperCase(),M+0.2,1.4,tw,0.4,{size:12,color:T.hl||'FFFFFF',bold:true});
+      text(s,sl.title||d.title,M+0.2,1.9,tw,2.6,{size:40,color:'FFFFFF',bold:true,anchor:'middle',face:HF});
+      text(s,sl.subtitle||d.subtitle||'',M+0.2,4.7,tw,1.4,{size:18,color:mix('FFFFFF',T.grad[0],0.18)});
+      notes(s,sl); continue;
+    }
     if(L==='title'){
       const s = slide();
       if(sl.image){ await pic(s, sl.image, W-5.6, 0.6, 5.0, H-1.2); }
@@ -4463,7 +4751,9 @@ async function buildPptx(d, themeKey){
     }
     if(L==='closing'||L==='section'){
       const s = slide(T.accent);
-      if(L==='closing'){ box(s,W-4.6,-1.6,6.2,6.2,mix(T.accent,'FFFFFF',0.18),'ellipse'); box(s,W-2.6,4.6,4.0,4.0,mix(T.accent,'000000',0.12),'ellipse'); }
+      if(T.grad) s.background = {data: gradPng(T.grad[1], T.grad[0]).replace(/^data:/,'')};
+      if(L==='closing' && T.grad){ s.addShape(pres.ShapeType.ellipse, {x:W-4.6,y:-1.6,w:6.2,h:6.2,fill:{color:'FFFFFF',transparency:90},line:{type:'none'}}); s.addShape(pres.ShapeType.ellipse, {x:W-2.6,y:4.6,w:4.0,h:4.0,fill:{color:T.accent},line:{type:'none'}}); }
+      else if(L==='closing'){ box(s,W-4.6,-1.6,6.2,6.2,mix(T.accent,'FFFFFF',0.18),'ellipse'); box(s,W-2.6,4.6,4.0,4.0,mix(T.accent,'000000',0.12),'ellipse'); }
       text(s,sl.title||'Terima kasih',M+0.2,2.2,L==='closing'?8.6:W-2*M-0.4,1.6,{size:42,color:'FFFFFF',bold:true,anchor:'bottom',face:HF});
       text(s,sl.subtitle||'',M+0.2,3.95,L==='closing'?8.6:W-2*M-0.4,1.0,{size:18,color:mix('FFFFFF',T.accent,0.15)});
       if(L==='section') text(s,String(n),W-M-1,H-0.45,1,0.3,{size:10,color:'FFFFFF',align:'right',fit:'none'});
@@ -4471,53 +4761,36 @@ async function buildPptx(d, themeKey){
     }
     const s = slide();
     if(L==='quote'){
-      box(s,M,1.0,W-2*M,H-2.0,T.card);
+      card(s,M,1.0,W-2*M,H-2.0);
       text(s,'“',M+0.6,1.2,1.5,1.5,{size:110,color:T.accent,bold:true,fit:'none'});
       text(s,sl.quote||'',M+1.0,2.4,W-2*M-2.0,2.6,{size:28,color:T.ink,italic:true,anchor:'middle',face:HF});
       text(s,sl.author?'— '+sl.author:'',M+1.0,5.2,W-2*M-2.0,0.5,{size:16,color:T.sec});
       footer(s); notes(s,sl); continue;
     }
-    const y0 = header(s,sl), ah = H - y0 - 0.65;
-    if(L==='bullets' || L==='image_text'){
+    const HD = headOps(sl, d, n-1, T); await opsPptx(pres, s, HD.ops, T);
+    const y0 = HD.y0, ah = HD.bottom - y0;
+    if(BODY[L]) await opsPptx(pres, s, BODY[L](sl, T, y0, y0 + ah), T);
+    else if(L==='bullets' || L==='image_text'){
       const items = sl.bullets || [], cw = L==='image_text' ? 6.9 : W-2*M;
-      box(s,M,y0,cw,ah,T.card);
+      card(s,M,y0,cw,ah);
       const k = Math.max(1,items.length), size = k<=3?20:k<=5?18:16, rh = (ah-0.6)/k;
       items.forEach((b,i) => { const y = y0+0.3+i*rh; circle(s,M+0.4,y+0.08,0.22,T.font==='Poppins'?pal(i):T.accent); text(s,b,M+0.85,y,cw-1.3,rh-0.05,{size,color:T.body}); });
       if(L==='image_text'){
         const ix = M+cw+0.25, iw = W-M-ix;
         if(sl.image) await pic(s,sl.image,ix,y0,iw,ah);
-        else { box(s,ix,y0,iw,ah,T.card); text(s,'Gambar belum dibuat',ix,y0,iw,ah,{size:14,color:T.sec,align:'center',anchor:'middle'}); }
+        else { card(s,ix,y0,iw,ah); text(s,'Gambar belum dibuat',ix,y0,iw,ah,{size:14,color:T.sec,align:'center',anchor:'middle'}); }
       }
     } else if(L==='two_column'){
       const cw = (W-2*M-0.3)/2;
       ['left','right'].forEach((k,j) => {
         const c = sl[k]||{}, x = M+j*(cw+0.3), col = j?pal(1):T.accent, b = c.bullets||[];
-        box(s,x,y0,cw,ah,T.card);
+        card(s,x,y0,cw,ah);
         text(s,c.heading||'',x+0.4,y0+0.35,cw-0.8,0.5,{size:20,color:col,bold:true});
         text(s,bl(b).length?bl(b):'',x+0.4,y0+1.05,cw-0.8,ah-1.3,{size:b.length<=4?19:16,spacing:10});
       });
-    } else if(L==='stats'){
-      const st = sl.stats||[], k = Math.max(1,st.length), cw = (W-2*M-0.25*(k-1))/k, ch = Math.min(3.6,ah-0.25), yy = y0+(ah-ch)/2;
-      st.forEach((x_,i) => { const x = M+i*(cw+0.25); box(s,x,yy,cw,ch,T.card); const v = x_.value||'';
-        text(s,v,x+0.4,yy+0.4,cw-0.8,1.4,{size:v.length<=4?54:v.length<=7?44:34,color:pal(i),bold:true,anchor:'middle'});
-        text(s,x_.label||'',x+0.4,yy+1.95,cw-0.8,ch-2.2,{size:19,color:T.sec}); });
-    } else if(L==='steps'){
-      const st = sl.steps||[], k = Math.max(1,st.length), gap = 0.45, cw = (W-2*M-gap*(k-1))/k, ch = Math.min(3.8,ah-0.25), yy = y0+(ah-ch)/2;
-      st.forEach((x_,i) => { const x = M+i*(cw+gap); box(s,x,yy,cw,ch,T.card); circle(s,x+0.35,yy+0.35,0.6,pal(i),i+1,16);
-        text(s,x_.title||'',x+0.35,yy+1.2,cw-0.7,0.8,{size:k<=4?20:17,color:T.ink,bold:true});
-        text(s,x_.text||'',x+0.35,yy+2.0,cw-0.7,ch-2.2,{size:k<=4?16:14,color:T.sec});
-        if(i<k-1) box(s,x+cw+0.12,yy+ch/2-0.15,0.22,0.3,T.sec,'chevron'); });
-    } else if(L==='cards'){
-      const cs = sl.cards||[], k = Math.max(1,cs.length), cols = (k===2||k===4)?2:3, rows = Math.ceil(k/cols), gap = 0.25;
-      const cw = (W-2*M-gap*(cols-1))/cols, chh = (ah-gap*(rows-1))/rows;
-      cs.forEach((c,i) => { const x = M+(i%cols)*(cw+gap), y = y0+Math.floor(i/cols)*(chh+gap), col = pal(i);
-        box(s,x,y,cw,chh,T.card); box(s,x+0.35,y+0.32,0.55,0.55,mix(col,T.card,0.85),'roundRect',0.16);
-        text(s,String(i+1),x+0.35,y+0.32,0.55,0.55,{size:15,color:col,bold:true,align:'center',anchor:'middle',fit:'none'});
-        text(s,c.title||'',x+1.1,y+0.32,cw-1.4,0.6,{size:19,color:T.ink,bold:true,anchor:'middle'});
-        text(s,c.text||'',x+0.35,y+1.05,cw-0.7,chh-1.2,{size:rows===1?17:15,color:T.sec}); });
     } else if(L==='chart'){
       const ch = sl.chart || {}, ins = sl.insight || [], cw = ins.length ? 8.4 : W-2*M;
-      box(s,M,y0,cw,ah,T.card);
+      card(s,M,y0,cw,ah);
       const tmap = {column:pres.ChartType.bar, bar:pres.ChartType.bar, line:pres.ChartType.line, pie:pres.ChartType.pie, doughnut:pres.ChartType.doughnut};
       const round = ch.type==='pie' || ch.type==='doughnut', multi = ch.series.length > 1;
       const data = ch.series.map(x => ({name:x.name || ch.unit || 'Nilai', labels:ch.categories, values:x.values}));
@@ -4546,7 +4819,7 @@ async function buildPptx(d, themeKey){
       if(data.length && ch.categories.length) s.addChart(tmap[ch.type] || pres.ChartType.bar, data, opt);
       if(ch.source) text(s,'Sumber: ' + ch.source,M+0.3,y0+ah-0.42,cw-0.6,0.3,{size:10,color:T.sec,fit:'none'});
       if(ins.length){
-        const ix = M+cw+0.25, iw = W-M-ix; box(s,ix,y0,iw,ah,T.card);
+        const ix = M+cw+0.25, iw = W-M-ix; card(s,ix,y0,iw,ah);
         text(s,'Insight',ix+0.35,y0+0.3,iw-0.7,0.45,{size:16,color:T.accent,bold:true});
         text(s,bl(ins),ix+0.35,y0+0.9,iw-0.7,ah-1.1,{size:ins.length<=2?16:14,spacing:10});
       }
@@ -4557,7 +4830,7 @@ async function buildPptx(d, themeKey){
         .concat(rows.map((r,i) => cols.map((_,j) => cell(r[j],{bold:j===0,color:T.body,fill:{color:i%2===0?T.card:T.bg}}))));
       s.addTable(data, {x:M,y:y0,w:W-2*M,rowH:Math.min(0.7,ah/(rows.length+1)),border:{type:'none'}});
     }
-    footer(s); notes(s,sl);
+    notes(s,sl);
   }
   const name = (d.title||'presentasi').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_').slice(0,60) || 'presentasi';
   // tulis sebagai blob lalu buang entri folder di ZIP (supaya aman dibuka/co-edit di OneDrive/SharePoint/Drive)
@@ -4718,7 +4991,10 @@ function deckToMd(d, theme){
       if(L==='two_column') ['left','right'].forEach(k => { const c = sl[k]||{}; out.push(`### ${oneLine(c.heading)}`); (c.bullets||[]).forEach(b => out.push(`- ${oneLine(b)}`)); out.push(''); });
       if(L==='stats') (sl.stats||[]).forEach(x => out.push(`- **${oneLine(x.value)}** — ${oneLine(x.label)}`));
       if(L==='steps') (sl.steps||[]).forEach((x,k) => out.push(`${k+1}. **${oneLine(x.title)}** — ${oneLine(x.text)}`));
-      if(L==='cards') (sl.cards||[]).forEach(x => out.push(`- **${oneLine(x.title)}** — ${oneLine(x.text)}`));
+      if(L==='cards' || L==='spotlight') (sl.cards||[]).forEach(x => out.push(`- **${oneLine(x.title)}** — ${oneLine(x.text)}`));
+      if(L==='timeline') (sl.events||[]).forEach(x => out.push(`- **${oneLine(x.date)}** — ${oneLine(x.title)}: ${oneLine(x.text)}`));
+      if(L==='pricing') (sl.tiers||[]).forEach(x => out.push(`- **${oneLine(x.name)}** — ${oneLine(x.price)} ${oneLine(x.period)}`));
+      if(L==='faq') (sl.items||[]).forEach(x => out.push(`- **${oneLine(x.q)}** — ${oneLine(x.a)}`));
       if(L==='chart' && sl.chart?.series?.length){
         const ch = sl.chart, row = r => '| ' + r.map(c => oneLine(c).replace(/\|/g,'\\|')).join(' | ') + ' |';
         out.push(`<!-- chart: ${JSON.stringify({type:ch.type, unit:ch.unit, source:ch.source})} -->`, '');
@@ -4731,6 +5007,8 @@ function deckToMd(d, theme){
         out.push(row(sl.columns), '| ' + sl.columns.map(()=>'---').join(' | ') + ' |'); (sl.rows||[]).forEach(r => out.push(row(sl.columns.map((_,j)=>r[j]??''))));
       }
     }
+    const ex = {}; ['kicker','highlight','takeaway','takeaway_label','source','stats','steps','cards','panel','events','tiers','items'].forEach(k => { if(sl[k]) ex[k] = sl[k]; });
+    const exs = JSON.stringify(ex); if(exs !== '{}') out.push('', `<!-- data: ${exs.replace(/-->/g,'—>')} -->`);
     if(sl.image_prompt) out.push('', `<!-- image_prompt: ${oneLine(sl.image_prompt).replace(/-->/g,'—>')} -->`);
     if(sl.image) out.push('', `![gambar slide ${i+1}](${sl.image})`);
     if(sl.notes) out.push('', `<!-- notes: ${String(sl.notes).replace(/-->/g,'—>')} -->`);
@@ -4802,6 +5080,7 @@ function mdToDeck(md){
       sl.insight = ii >= 0 ? ls.slice(ii+1).filter(l => /^\s*[-*+]\s+/.test(l)).map(l => strip(l.replace(/^\s*[-*+]\s+/,''))) : [];
     }
     if(lay==='quote'){ sl.quote = strip(quote); const a = ls.find(l => /^\s*[—–-]{1,2}\s*\S/.test(l)); sl.author = a ? strip(a.replace(/^\s*[—–-]{1,2}\s*/,'')) : ''; }
+    try{ const ex = com('data'); if(ex) Object.assign(sl, JSON.parse(ex)); }catch{}
     const n = normalize({title:'x', slides:[sl]}).slides[0];
     if(img) n.image = img[1];
     if(image_prompt && (n.layout==='title'||n.layout==='image_text')) n.image_prompt = image_prompt;

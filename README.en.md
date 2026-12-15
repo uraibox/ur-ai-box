@@ -42,7 +42,7 @@ Most AI tools are paid containers: one subscription per tool, locked to one prov
 - Brief, document or CSV → a **PowerPoint (.pptx)** deck with speaker notes
 - **Native PowerPoint charts** you can edit: column, bar, line, pie, doughnut
 - Layouts: title, section, bullets, image + text, two columns, key numbers, steps, cards, table, quote, closing
-- AI image per slide, 7 themes, revise through chat, Markdown import/export, export chart data to Excel
+- AI image per slide, 9 themes, icons, KPI/timeline/pricing/FAQ layouts, revise through chat, Markdown import/export, export chart data to Excel
 
 ### More
 - **🧠 Memory** — personal context the AI can use

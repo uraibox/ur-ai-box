@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — Model slide bisnis modern (Desember 2026)
+
+- 📊 **Layout baru**: *spotlight* (panel gelap + kartu berikon), *timeline*, *pricing* (paket/harga), *faq*
+- **Kartu angka (KPI)** dengan ikon dan kartu pertama berwarna aksen; **fitur** dengan ikon di kotak warna-warni; **langkah** dengan panah di antara kartu
+- **Kepala slide**: label kecil (kicker), sebagian judul diberi warna aksen, dan pita **Intinya/Takeaway** di bawah slide; sumber data di kaki slide
+- **60+ ikon garis** buatan sendiri, ikut tersemat di .pptx
+- **Tema baru**: Navy Bold (navy, merah, amber) dan Biru Cerah (biru bergradasi), keduanya dengan font Poppins; sampul dan penutup bergradasi
+- Preview di aplikasi memakai bentuk yang sama dengan file .pptx
+
 ## 1.2.0 — PPT langsung dari Chat (Desember 2026)
 
 - 💬 **Chat bisa langsung membuat PowerPoint**: tulis *"buatkan PPT tentang …"* atau `/ppt …`. Preview slide tampil di chat, ganti tema, lalu ⬇ unduh .pptx tanpa pindah ke tab Slide
