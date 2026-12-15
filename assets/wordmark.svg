@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="RStudio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="UR AI BOX">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#6366F1"/>
       <stop offset="1" stop-color="#4338CA"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="144" height="144" rx="36" fill="url(#g)"/>
-  <text x="80" y="104" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="96" font-weight="800" fill="#FFFFFF">R</text>
-  <text x="80" y="134" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="2" fill="#FFFFFF" opacity=".9">studio</text>
-  <text x="180" y="98" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="78" font-weight="800" fill="#1D1D1F">R</text>
-  <text x="236" y="98" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="600" fill="#4F46E5">studio</text>
-  <text x="182" y="132" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#6E6E73">Chat · Video · Slide — AI studio in your browser</text>
+  <rect x="8" y="8" width="144" height="144" rx="34" fill="url(#g)"/>
+  <path d="M40 46 L80 29 L120 46" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="101" text-anchor="middle" font-family="'Segoe UI', Poppins, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-2" fill="#FFFFFF">UR</text>
+  <text x="80" y="129" text-anchor="middle" font-family="'Segoe UI', Poppins, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#FFFFFF" opacity=".92">AI BOX</text>
+  <text x="180" y="96" font-family="'Segoe UI', Poppins, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1" fill="#1D1D1F">UR <tspan fill="#4F46E5">AI BOX</tspan></text>
+  <text x="183" y="130" font-family="'Segoe UI', Poppins, Arial, sans-serif" font-size="19" fill="#6E6E73">Your AI, all in one box · Chat · Video · Slide</text>
 </svg>

@@ -1,4 +1,4 @@
-# RStudio User Guide
+# UR AI BOX User Guide
 
 > The interface is in Indonesian. Button names are shown as they appear on screen, with the English meaning in parentheses.
 

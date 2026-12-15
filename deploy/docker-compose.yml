@@ -1,9 +1,9 @@
-# RStudio — server statis dengan Nginx.
+# UR AI BOX — server statis dengan Nginx.
 # Jalankan dari folder deploy/:  docker compose up -d   → http://<ip-vps>:8080
 services:
-  rstudio:
+  ur-ai-box:
     image: nginx:1.27-alpine
-    container_name: rstudio
+    container_name: ur-ai-box
     restart: unless-stopped
     ports:
       - "8080:80"

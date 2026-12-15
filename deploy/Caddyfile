@@ -1,6 +1,6 @@
 # Caddy: HTTPS otomatis. Ganti domain & path folder sesuai server.
 studio.domainmu.com {
-    root * /opt/rstudio
+    root * /opt/ur-ai-box
     file_server
     encode gzip
 

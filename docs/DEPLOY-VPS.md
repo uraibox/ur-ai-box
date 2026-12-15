@@ -1,14 +1,14 @@
-# Memasang RStudio di VPS / server sendiri
+# Memasang UR AI BOX di VPS / server sendiri
 
-RStudio adalah **satu file statis** (`index.html`). Server cukup menyajikan file itu — semua proses AI berjalan di browser pengguna. Tidak butuh database, runtime backend, atau API key di server.
+UR AI BOX adalah **satu file statis** (`index.html`). Server cukup menyajikan file itu — semua proses AI berjalan di browser pengguna. Tidak butuh database, runtime backend, atau API key di server.
 
 ## Pilihan A — Docker + Nginx (disarankan)
 
 Butuh Docker dan Docker Compose.
 
 ```bash
-git clone https://github.com/RStudio-AI/rstudio.git
-cd rstudio/deploy
+git clone https://github.com/RStudio-AI/ur-ai-box.git
+cd ur-ai-box/deploy
 docker compose up -d
 ```
 
@@ -17,14 +17,14 @@ Buka `http://<ip-server>:8080`. Konfigurasi: `deploy/docker-compose.yml` dan `de
 Memperbarui ke versi terbaru:
 
 ```bash
-cd rstudio && git pull
+cd ur-ai-box && git pull
 docker compose -f deploy/docker-compose.yml restart
 ```
 
 ## Pilihan B — Caddy (HTTPS otomatis dengan domain)
 
 1. Arahkan domain (mis. `studio.domainmu.com`) ke IP server.
-2. Salin isi repo ke server, mis. `/opt/rstudio`.
+2. Salin isi repo ke server, mis. `/opt/ur-ai-box`.
 3. Gunakan `deploy/Caddyfile`, ganti domain dan path.
 4. `sudo systemctl reload caddy` — sertifikat HTTPS dibuat otomatis.
 

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
-    <img src="assets/wordmark.svg" alt="RStudio" width="500">
+    <img src="assets/wordmark.svg" alt="UR AI BOX" width="500">
   </picture>
 </p>
 
@@ -11,14 +11,13 @@
 
 ---
 
-**RStudio** puts three tools on one page: **💬 Chat**, **🎬 Video** and **📊 Slide**.
+**UR AI BOX** puts three tools on one page: **💬 Chat**, **🎬 Video** and **📊 Slide**.
 Everything runs in the browser and connects to the AI platform of your choice (OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Groq, DeepSeek, Mistral, Ollama/LM Studio running locally, or any OpenAI-compatible gateway) using your own API key.
 
-> ℹ️ Independent project. Not affiliated with Posit PBC or the RStudio IDE for the R language.
 
 ## Why
 
-Most AI tools are paid containers: one subscription per tool, locked to one provider, with your work stored on their servers. The same models are available through APIs, billed per use, from many providers. RStudio is the studio in between — **bring your own key, mix providers, pay only for what you use, keep your data in your browser.**
+Most AI tools are paid containers: one subscription per tool, locked to one provider, with your work stored on their servers. The same models are available through APIs, billed per use, from many providers. UR AI BOX is the studio in between — **bring your own key, mix providers, pay only for what you use, keep your data in your browser.**
 
 ## ✨ Features
 
@@ -70,8 +69,8 @@ Open <http://127.0.0.1:8770/>, click **⚙ Pengaturan AI** (AI settings), add yo
 ## 🖥 Self-host on a VPS
 
 ```bash
-git clone https://github.com/RStudio-AI/rstudio.git
-cd rstudio/deploy
+git clone https://github.com/RStudio-AI/ur-ai-box.git
+cd ur-ai-box/deploy
 docker compose up -d        # → http://<server-ip>:8080
 ```
 
@@ -95,7 +94,8 @@ Full guide (Docker + Nginx, Caddy with automatic HTTPS, access control): **[docs
 | Video files & uploaded assets | Your browser (`IndexedDB`) |
 | Prompts | Sent directly from your browser to the AI platform you chose |
 
-- API keys are **never sent to the server that hosts RStudio.**
+- API keys are **never sent to the server that hosts UR AI BOX.**
+- No external fonts, trackers or analytics: the page makes no requests except to the AI platforms you configure.
 - Clearing your browser's site data deletes everything — export first (Markdown, MP4, PPTX).
 - Anyone with access to your browser profile can read the stored keys. Use a personal browser profile and, when hosting for a team, restrict access (password/VPN) — see the deploy guide.
 

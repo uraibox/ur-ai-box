@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — UR AI BOX (Desember 2026)
+
+- Nama baru: **UR AI BOX** — logo, ikon, judul, dan dokumentasi
+- Aksesibilitas: kontras teks petunjuk dinaikkan ke standar WCAG AA; tab Chat/Video/Slide bisa dipakai dengan panah keyboard dan terbaca pembaca layar
+- Privasi & offline: tidak lagi memuat font dari Google Fonts (memakai font sistem)
+- Video di HP: form tidak lagi tertimpa daftar hasil, tombol **Buat video** menempel di bawah layar
+- Tombol "+ baru" memakai warna brand
+- Dokumentasi bahasa Inggris (`README.en.md`, `docs/en/`)
+- Catatan: data lama di browser (versi 1.0.0) tidak terbawa karena nama penyimpanan berubah
+
+
 ## 1.0.0 — rilis publik pertama (Desember 2026)
 
 ### 💬 Chat

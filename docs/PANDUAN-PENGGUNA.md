@@ -1,4 +1,4 @@
-# Panduan Pengguna RStudio
+# Panduan Pengguna UR AI BOX
 
 ## 1. Hubungkan platform AI
 

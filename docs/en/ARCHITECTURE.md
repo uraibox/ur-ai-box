@@ -1,4 +1,4 @@
-# RStudio Architecture
+# UR AI BOX Architecture
 
 ## Overview
 

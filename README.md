@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
-    <img src="assets/wordmark.svg" alt="RStudio" width="500">
+    <img src="assets/wordmark.svg" alt="UR AI BOX" width="500">
   </picture>
 </p>
 
@@ -11,14 +11,13 @@
 
 ---
 
-**RStudio** menggabungkan tiga alat kerja dalam satu halaman: **💬 Chat**, **🎬 Video**, dan **📊 Slide**.
+**UR AI BOX** menggabungkan tiga alat kerja dalam satu halaman: **💬 Chat**, **🎬 Video**, dan **📊 Slide**.
 Semua berjalan di browser dan terhubung ke platform AI pilihanmu (OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Groq, DeepSeek, Mistral, Ollama/LM Studio lokal, atau gateway OpenAI-compatible lain) memakai API key milikmu sendiri.
 
-> ℹ️ Proyek independen. Tidak berafiliasi dengan Posit PBC maupun RStudio IDE untuk bahasa R.
 
 ## Kenapa
 
-Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunci di satu penyedia, dan pekerjaanmu tersimpan di server mereka. Padahal model yang sama tersedia lewat API, dibayar sesuai pemakaian, dari banyak penyedia. RStudio adalah studio di tengahnya — **pakai API key sendiri, campur penyedia, bayar sesuai pemakaian, data tetap di browser-mu.**
+Kebanyakan alat AI adalah "kontainer" berbayar: satu langganan per alat, terkunci di satu penyedia, dan pekerjaanmu tersimpan di server mereka. Padahal model yang sama tersedia lewat API, dibayar sesuai pemakaian, dari banyak penyedia. UR AI BOX adalah studio di tengahnya — **pakai API key sendiri, campur penyedia, bayar sesuai pemakaian, data tetap di browser-mu.**
 
 ## ✨ Fitur
 
@@ -68,8 +67,8 @@ Buka <http://127.0.0.1:8770/>, klik **⚙ Pengaturan AI**, tambahkan platform AI
 ## 🖥 Pasang di server sendiri (VPS)
 
 ```bash
-git clone https://github.com/RStudio-AI/rstudio.git
-cd rstudio/deploy
+git clone https://github.com/RStudio-AI/ur-ai-box.git
+cd ur-ai-box/deploy
 docker compose up -d        # → http://<ip-server>:8080
 ```
 
@@ -87,7 +86,8 @@ Panduan lengkap (Docker + Nginx, Caddy + HTTPS otomatis, membatasi akses): **[do
 
 ## 🔒 Privasi & keamanan
 
-- **API key disimpan di browser pengguna** (localStorage) — tidak pernah dikirim ke server tempat RStudio di-host.
+- **API key disimpan di browser pengguna** (localStorage) — tidak pernah dikirim ke server tempat UR AI BOX di-host.
+- Tanpa font eksternal, pelacak, atau analitik: halaman hanya menghubungi platform AI yang kamu atur.
 - Permintaan AI dikirim langsung dari browser ke platform AI yang kamu pilih.
 - Riwayat chat, deck, video, dan asset tersimpan lokal di browser (localStorage & IndexedDB).
 - Saat di-host untuk banyak orang, batasi akses (sandi/VPN) — lihat panduan deploy.

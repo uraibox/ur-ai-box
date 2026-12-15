@@ -1,14 +1,14 @@
-# Self-hosting RStudio on a VPS or local server
+# Self-hosting UR AI BOX on a VPS or local server
 
-RStudio is **one static file** (`index.html`). The server only has to deliver that file — all AI work happens in the user's browser. No database, no backend runtime, no API keys on the server.
+UR AI BOX is **one static file** (`index.html`). The server only has to deliver that file — all AI work happens in the user's browser. No database, no backend runtime, no API keys on the server.
 
 ## Option A — Docker + Nginx (recommended)
 
 Requires Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/RStudio-AI/rstudio.git
-cd rstudio/deploy
+git clone https://github.com/RStudio-AI/ur-ai-box.git
+cd ur-ai-box/deploy
 docker compose up -d
 ```
 
@@ -17,14 +17,14 @@ Open `http://<server-ip>:8080`. Configuration: `deploy/docker-compose.yml` and `
 Update to the latest version:
 
 ```bash
-cd rstudio && git pull
+cd ur-ai-box && git pull
 docker compose -f deploy/docker-compose.yml restart
 ```
 
 ## Option B — Caddy (automatic HTTPS with a domain)
 
 1. Point a domain (e.g. `studio.yourdomain.com`) at the server's IP.
-2. Copy the repository to the server, e.g. `/opt/rstudio`.
+2. Copy the repository to the server, e.g. `/opt/ur-ai-box`.
 3. Use `deploy/Caddyfile`, replacing the domain and path.
 4. `sudo systemctl reload caddy` — the HTTPS certificate is issued automatically.
 

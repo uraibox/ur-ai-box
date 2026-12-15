@@ -1,4 +1,4 @@
-# Arsitektur RStudio
+# Arsitektur UR AI BOX
 
 ## Gambaran umum
 
